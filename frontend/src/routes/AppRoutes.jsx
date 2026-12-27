@@ -1,10 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from '../components/features/auth/ProtectedRoute.jsx';
 import PublicOnlyRoute from '../components/features/auth/PublicOnlyRoute.jsx';
-import DashboardPlaceholderPage from '../pages/DashboardPlaceholderPage.jsx';
+import DashboardLayout from '../components/layout/DashboardLayout.jsx';
+import DashboardPage from '../pages/DashboardPage.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
+import ModulePlaceholderPage from '../pages/ModulePlaceholderPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
+import SettingsPage from '../pages/SettingsPage.jsx';
 
 export default function AppRoutes() {
   return (
@@ -30,10 +33,23 @@ export default function AppRoutes() {
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <DashboardPlaceholderPage />
+            <DashboardLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<DashboardPage />} />
+        <Route path="job-detector" element={<ModulePlaceholderPage moduleKey="job-detector" />} />
+        <Route
+          path="resume-analyzer"
+          element={<ModulePlaceholderPage moduleKey="resume-analyzer" />}
+        />
+        <Route
+          path="offer-verifier"
+          element={<ModulePlaceholderPage moduleKey="offer-verifier" />}
+        />
+        <Route path="applications" element={<ModulePlaceholderPage moduleKey="applications" />} />
+        <Route path="settings" element={<SettingsPage />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
