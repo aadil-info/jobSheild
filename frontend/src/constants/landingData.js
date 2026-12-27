@@ -145,7 +145,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: '02',
     icon: FileSearch,
-    title: 'Review AI analysis and risk indicators.',
+    title: 'Review AI analysis and warning indicators.',
     description:
       'Inspect structured observations covering phrasing signals, missing details, and clauses worth clarifying.',
   },
@@ -181,27 +181,31 @@ export const WHY_JOBSHIELD = [
 
 export const SECURITY_ITEMS = [
   {
+    id: 'document-handling',
     icon: Lock,
     title: 'Secure document handling',
     description:
-      'The backend upload pipeline is architected for in-memory processing with strict file-type and size checks rather than dumping sensitive resumes into public folders.',
+      'Uploads are designed for in-memory processing with strict file-type and size validation rather than exposing resumes or offer letters in public storage.',
   },
   {
+    id: 'privacy-processing',
     icon: ScanSearch,
     title: 'Privacy-conscious processing',
     description:
-      'Only the content required for analysis is meant to be inspected, with clear user control over saved reports and application records.',
+      'Only the text needed for analysis is reviewed. Your saved scan notes and application records remain tied to your workspace.',
   },
   {
+    id: 'ai-limitations',
     icon: AlertCircle,
     title: 'AI analysis is not definitive proof',
     description:
-      'Automated risk indicators highlight patterns worth reviewing, not guaranteed verdicts. False positives and missed signals are always possible.',
+      'Automated warning indicators highlight patterns worth inspecting—not guaranteed verdicts. False positives and missed signals are always possible.',
   },
   {
+    id: 'independent-verification',
     icon: UserCheck,
-    title: 'Verify independently before committing',
+    title: 'Verify companies independently',
     description:
-      'Always confirm company domains, official career portals, recruiter identities, and employment terms directly before sharing sensitive data or signing.',
+      'Always confirm official career portals, corporate email domains, recruiter identities, and employment terms directly before sharing sensitive details or signing.',
   },
 ];

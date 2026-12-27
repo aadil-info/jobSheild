@@ -8,7 +8,7 @@ export default function FeaturePreview({ id }) {
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-medium text-[#000000]">Posting Signals</span>
           <span className="rounded bg-[#000000] px-1.5 py-0.5 font-mono text-[10px] text-[#FFFFFF]">
-            Flagged
+            Sample
           </span>
         </div>
         <div className="mt-2.5 space-y-1.5">
@@ -37,8 +37,8 @@ export default function FeaturePreview({ id }) {
         aria-hidden="true"
       >
         <div className="flex items-center justify-between text-[11px]">
-          <span className="font-medium text-[#000000]">Sample Alignment</span>
-          <span className="font-mono text-[10px] text-neutral-500">Demo</span>
+          <span className="font-medium text-[#000000]">Alignment View</span>
+          <span className="font-mono text-[10px] text-neutral-500">Sample</span>
         </div>
         <div className="mt-2.5 space-y-2">
           {bars.map((bar) => (
@@ -66,7 +66,7 @@ export default function FeaturePreview({ id }) {
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-medium text-[#000000]">Clause Snapshot</span>
           <span className="rounded border border-[#E5E5E5] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] text-neutral-700">
-            Verify
+            Sample
           </span>
         </div>
         <div className="mt-2.5 space-y-1.5 rounded border border-[#E5E5E5] bg-[#FFFFFF] p-2.5 text-[11px] leading-relaxed text-neutral-600">
@@ -96,7 +96,7 @@ export default function FeaturePreview({ id }) {
     >
       <div className="flex items-center justify-between text-[11px]">
         <span className="font-medium text-[#000000]">Application Pipeline</span>
-        <span className="font-mono text-[10px] text-neutral-500">Demo</span>
+        <span className="font-mono text-[10px] text-neutral-500">Sample</span>
       </div>
       <div className="mt-2.5 divide-y divide-[#E5E5E5] rounded border border-[#E5E5E5] bg-[#FFFFFF]">
         <div className="flex items-center justify-between px-2.5 py-1.5 text-[11px]">

@@ -30,7 +30,8 @@ export default function SecuritySection() {
             const Icon = item.icon;
             return (
               <article
-                key={item.title}
+                key={item.id}
+                id={item.id}
                 className="flex gap-4 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-150 hover:border-[#000000]"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] bg-[#F5F5F5] text-[#000000]">

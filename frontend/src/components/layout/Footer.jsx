@@ -77,12 +77,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#security" className="transition-colors hover:text-[#000000]">
+                <a href="#privacy-processing" className="transition-colors hover:text-[#000000]">
                   Privacy Notice
                 </a>
               </li>
               <li>
-                <a href="#security" className="transition-colors hover:text-[#000000]">
+                <a href="#ai-limitations" className="transition-colors hover:text-[#000000]">
                   Terms &amp; Disclaimers
                 </a>
               </li>

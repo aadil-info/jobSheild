@@ -24,34 +24,40 @@ export default function HowItWorksSection() {
           </p>
         </div>
 
-        <ol className="relative mt-10 grid gap-5 md:grid-cols-3">
-          {HOW_IT_WORKS_STEPS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li
-                key={item.step}
-                className="relative flex flex-col rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-150 hover:border-[#000000]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-7 items-center rounded border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 font-mono text-xs font-semibold text-[#000000]">
-                    {item.step}
-                  </span>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E5] bg-[#FFFFFF] text-[#000000]">
-                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+        <div className="relative mt-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-10 right-16 left-16 hidden h-px bg-[#E5E5E5] md:block"
+          />
+          <ol className="relative grid gap-5 md:grid-cols-3">
+            {HOW_IT_WORKS_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li
+                  key={item.step}
+                  className="relative flex flex-col rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-150 hover:border-[#000000]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-7 items-center rounded border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 font-mono text-xs font-semibold text-[#000000]">
+                      {item.step}
+                    </span>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E5] bg-[#FFFFFF] text-[#000000]">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} />
+                    </div>
                   </div>
-                </div>
 
-                <h3 className="mt-5 text-base font-semibold tracking-tight text-[#000000]">
-                  {item.title}
-                </h3>
+                  <h3 className="mt-5 text-base font-semibold tracking-tight text-[#000000]">
+                    {item.title}
+                  </h3>
 
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                  {item.description}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                    {item.description}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );
