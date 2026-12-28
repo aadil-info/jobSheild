@@ -22,7 +22,12 @@ import {
 } from '../src/services/reminderScheduler.js';
 import jwt from 'jsonwebtoken';
 import { env } from '../src/config/env.js';
-import { signAuthToken, verifyAuthToken } from '../src/utils/jwt.js';
+import {
+  getAuthCookieOptions,
+  getClearCookieOptions,
+  signAuthToken,
+  verifyAuthToken,
+} from '../src/utils/jwt.js';
 import { activityQuerySchema } from '../src/validators/analyticsValidator.js';
 import {
   applicationIdParamSchema,
@@ -185,6 +190,41 @@ describe('Authentication & protected routes', () => {
     assert.match(cookie, /jobshield_token=;/);
     assert.match(cookie, /HttpOnly/i);
     assert.match(cookie, /SameSite=Lax/i);
+  });
+
+  it('uses SameSite=None and Secure cookies in production with matching clear options', () => {
+    const prevNodeEnv = env.NODE_ENV;
+    try {
+      env.NODE_ENV = 'production';
+      const setOpts = getAuthCookieOptions();
+      const clearOpts = getClearCookieOptions();
+      assert.equal(setOpts.httpOnly, true);
+      assert.equal(setOpts.sameSite, 'none');
+      assert.equal(setOpts.secure, true);
+      assert.equal(setOpts.path, '/');
+      assert.deepEqual(clearOpts, {
+        httpOnly: true,
+        sameSite: 'none',
+        secure: true,
+        path: '/',
+      });
+
+      env.NODE_ENV = 'development';
+      const devSetOpts = getAuthCookieOptions();
+      const devClearOpts = getClearCookieOptions();
+      assert.equal(devSetOpts.httpOnly, true);
+      assert.equal(devSetOpts.sameSite, 'lax');
+      assert.equal(devSetOpts.secure, false);
+      assert.equal(devSetOpts.path, '/');
+      assert.deepEqual(devClearOpts, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: false,
+        path: '/',
+      });
+    } finally {
+      env.NODE_ENV = prevNodeEnv;
+    }
   });
 
   it('never exposes password, tokenVersion, or avatar storage keys in User DTOs', () => {

@@ -48,21 +48,24 @@ export function verifyAuthToken(token) {
   });
 }
 
-export function getAuthCookieOptions() {
+function getBaseCookieOptions() {
+  const isProduction = env.NODE_ENV === 'production';
+
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
+    sameSite: isProduction ? 'none' : 'lax',
+    secure: isProduction,
     path: '/',
+  };
+}
+
+export function getAuthCookieOptions() {
+  return {
+    ...getBaseCookieOptions(),
     maxAge: parseDurationToMs(env.JWT_EXPIRES_IN),
   };
 }
 
 export function getClearCookieOptions() {
-  return {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
-    path: '/',
-  };
+  return getBaseCookieOptions();
 }
