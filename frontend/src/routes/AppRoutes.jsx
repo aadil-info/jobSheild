@@ -8,6 +8,7 @@ import DashboardPage from '../pages/DashboardPage.jsx';
 import JobDetectorPage from '../pages/JobDetectorPage.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
+import NotificationsPage from '../pages/NotificationsPage.jsx';
 import OfferVerifierPage from '../pages/OfferVerifierPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import ResumeAnalyzerPage from '../pages/ResumeAnalyzerPage.jsx';
@@ -47,6 +48,7 @@ export default function AppRoutes() {
         <Route path="offer-verifier" element={<OfferVerifierPage />} />
         <Route path="applications" element={<ApplicationsPage />} />
         <Route path="career" element={<CareerAssistantPage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

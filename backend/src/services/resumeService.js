@@ -3,6 +3,7 @@ import { ATS_DISCLAIMER, ResumeAnalysis } from '../models/ResumeAnalysis.js';
 import { ApiError } from '../utils/ApiError.js';
 import { analyzeResumeWithGemini } from './ai/geminiService.js';
 import { extractResumeText, sanitizeOriginalFileName } from './fileParserService.js';
+import { recordEventNotification } from './notificationService.js';
 
 function ensureDatabaseReady() {
   if (mongoose.connection.readyState !== 1) {
@@ -51,6 +52,14 @@ export async function analyzeAndSaveResume(userId, file, targetJobRole = '') {
     recommendations: analysis.recommendations,
     keywordSuggestions: analysis.keywordSuggestions,
     disclaimer: ATS_DISCLAIMER,
+  });
+
+  await recordEventNotification(userId, {
+    title: `Resume analysis completed: ${safeFileName}`,
+    message: `Your resume review finished with an estimated ATS score of ${record.atsScore}/100.`,
+    type: 'resume_analysis_completed',
+    relatedResourceId: record._id.toString(),
+    dedupeKey: `resume:${record._id.toString()}`,
   });
 
   return record.toPublicJSON();

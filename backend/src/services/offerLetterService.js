@@ -3,6 +3,7 @@ import { OFFER_DISCLAIMER, OfferLetterAnalysis } from '../models/OfferLetterAnal
 import { ApiError } from '../utils/ApiError.js';
 import { analyzeOfferLetterWithGemini } from './ai/geminiService.js';
 import { extractDocumentText, sanitizeOriginalFileName } from './fileParserService.js';
+import { recordEventNotification } from './notificationService.js';
 
 function ensureDatabaseReady() {
   if (mongoose.connection.readyState !== 1) {
@@ -52,6 +53,14 @@ export async function analyzeAndSaveOfferLetter(userId, file, meta = {}) {
     suspiciousClauses: analysis.suspiciousClauses,
     recommendations: analysis.recommendations,
     disclaimer: OFFER_DISCLAIMER,
+  });
+
+  await recordEventNotification(userId, {
+    title: `Offer verification completed: ${safeFileName}`,
+    message: `Preliminary offer assessment finished (${record.riskLevel} Risk, ${record.riskScore}/100).`,
+    type: 'offer_analysis_completed',
+    relatedResourceId: record._id.toString(),
+    dedupeKey: `offer:${record._id.toString()}`,
   });
 
   return record.toPublicJSON();

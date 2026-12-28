@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { Application } from '../models/Application.js';
 import { ApiError } from '../utils/ApiError.js';
+import { recordEventNotification } from './notificationService.js';
 
 function ensureDatabaseReady() {
   if (mongoose.connection.readyState !== 1) {
@@ -119,14 +120,25 @@ export async function getApplicationById(userId, applicationId) {
 export async function updateApplication(userId, applicationId, payload) {
   ensureDatabaseReady();
 
+  const existing = await Application.findOne({ _id: applicationId, userId });
+  if (!existing) {
+    throw new ApiError(404, 'Application not found.');
+  }
+
+  const previousStatus = existing.status;
   const updated = await Application.findOneAndUpdate(
     { _id: applicationId, userId },
     { $set: normalizeDates(payload) },
     { new: true, runValidators: true },
   );
 
-  if (!updated) {
-    throw new ApiError(404, 'Application not found.');
+  if (payload.status && payload.status !== previousStatus) {
+    await recordEventNotification(userId, {
+      title: `Status updated: ${updated.jobTitle}`,
+      message: `Application for ${updated.companyName} moved from ${previousStatus} to ${updated.status}.`,
+      type: 'application_status_update',
+      relatedResourceId: updated._id.toString(),
+    });
   }
 
   return updated.toPublicJSON();

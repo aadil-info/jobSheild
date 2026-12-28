@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { JobScan, PRELIMINARY_DISCLAIMER } from '../models/JobScan.js';
 import { ApiError } from '../utils/ApiError.js';
 import { analyzeJobWithGemini } from './ai/geminiService.js';
+import { recordEventNotification } from './notificationService.js';
 
 function ensureDatabaseReady() {
   if (mongoose.connection.readyState !== 1) {
@@ -31,6 +32,14 @@ export async function analyzeAndSaveJobScan(userId, jobInput) {
     positiveSignals: analysis.positiveSignals,
     recommendations: analysis.recommendations,
     disclaimer: PRELIMINARY_DISCLAIMER,
+  });
+
+  await recordEventNotification(userId, {
+    title: `Job scan completed: ${scan.jobTitle}`,
+    message: `Preliminary risk assessment for ${scan.companyName} finished (${scan.riskLevel} Risk, ${scan.riskScore}/100).`,
+    type: 'job_scan_completed',
+    relatedResourceId: scan._id.toString(),
+    dedupeKey: `job_scan:${scan._id.toString()}`,
   });
 
   return scan.toPublicJSON();

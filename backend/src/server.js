@@ -1,13 +1,20 @@
 import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { env } from './config/env.js';
+import {
+  startReminderScheduler,
+  stopReminderScheduler,
+} from './services/reminderScheduler.js';
 import { logger } from './utils/logger.js';
 
 let server;
 
 async function startServer() {
   try {
-    await connectDatabase();
+    const connected = await connectDatabase();
+    if (connected) {
+      startReminderScheduler();
+    }
 
     server = app.listen(env.PORT, (error) => {
       if (error) {
@@ -25,6 +32,7 @@ async function startServer() {
 
 async function shutdown(signal) {
   logger.info({ signal }, 'Shutting down gracefully');
+  stopReminderScheduler();
 
   if (server) {
     server.close(async () => {

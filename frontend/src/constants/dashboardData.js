@@ -1,4 +1,5 @@
 import {
+  Bell,
   FileCheck2,
   FileText,
   FolderKanban,
@@ -46,6 +47,12 @@ export const DASHBOARD_NAV_ITEMS = [
     to: '/dashboard/career',
     icon: MessageSquare,
     title: 'AI Career Assistant',
+  },
+  {
+    label: 'Notifications',
+    to: '/dashboard/notifications',
+    icon: Bell,
+    title: 'Notifications',
   },
   {
     label: 'Settings',

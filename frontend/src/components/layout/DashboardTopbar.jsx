@@ -1,6 +1,7 @@
 import { ChevronDown, Loader2, LogOut, Menu, Settings } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import NotificationDropdown from '../features/notifications/NotificationDropdown.jsx';
 
 function getInitials(name) {
   if (!name || typeof name !== 'string') return 'U';
@@ -54,7 +55,9 @@ export default function DashboardTopbar({ title, user, onOpenMobileMenu, onLogou
           </h1>
         </div>
 
-        <div className="relative flex shrink-0 items-center gap-3" ref={menuRef}>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <NotificationDropdown />
+          <div className="relative flex shrink-0 items-center gap-3" ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -115,6 +118,7 @@ export default function DashboardTopbar({ title, user, onOpenMobileMenu, onLogou
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </header>
