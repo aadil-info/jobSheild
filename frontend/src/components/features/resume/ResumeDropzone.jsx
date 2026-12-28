@@ -36,7 +36,15 @@ function validateResumeFile(file) {
   return '';
 }
 
-export default function ResumeDropzone({ file, onFileChange, error, onError, disabled = false }) {
+export default function ResumeDropzone({
+  file,
+  onFileChange,
+  error,
+  onError,
+  disabled = false,
+  label = 'Resume file (PDF or DOCX)',
+  prompt = 'Drag and drop your resume here',
+}) {
   const inputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -68,7 +76,7 @@ export default function ResumeDropzone({ file, onFileChange, error, onError, dis
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-[#000000]">Resume file (PDF or DOCX)</label>
+      <label className="block text-sm font-medium text-[#000000]">{label}</label>
 
       <input
         ref={inputRef}
@@ -100,7 +108,7 @@ export default function ResumeDropzone({ file, onFileChange, error, onError, dis
           </span>
 
           <p className="mt-4 text-sm font-medium text-[#000000]">
-            Drag and drop your resume here
+            {prompt}
           </p>
           <p className="mt-1 text-xs text-neutral-500">PDF or DOCX up to 5 MB</p>
 

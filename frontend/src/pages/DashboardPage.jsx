@@ -1,6 +1,7 @@
 import {
   AlertCircle,
   ArrowUpRight,
+  FileCheck2,
   FileText,
   FolderKanban,
   ShieldAlert,
@@ -15,7 +16,14 @@ import StatCard from '../components/features/dashboard/StatCard.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getApiErrorMessage } from '../services/apiClient.js';
 import { getMyJobScansRequest } from '../services/jobScanService.js';
+import { getOfferLetterHistoryRequest } from '../services/offerLetterService.js';
 import { getResumeHistoryRequest } from '../services/resumeService.js';
+
+const riskPillStyles = {
+  High: 'border border-[#000000] bg-[#000000] text-[#FFFFFF]',
+  Medium: 'border border-[#000000] bg-[#FFFFFF] text-[#000000]',
+  Low: 'border border-[#E5E5E5] bg-[#F5F5F5] text-neutral-700',
+};
 
 function formatShortDate(iso) {
   if (!iso) return '—';
@@ -34,6 +42,8 @@ export default function DashboardPage() {
   const [stats, setStats] = useState(null);
   const [resumes, setResumes] = useState([]);
   const [resumeStats, setResumeStats] = useState(null);
+  const [offers, setOffers] = useState([]);
+  const [offerStats, setOfferStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -44,9 +54,10 @@ export default function DashboardPage() {
       setIsLoading(true);
       setLoadError('');
       try {
-        const [jobResult, resumeResult] = await Promise.all([
+        const [jobResult, resumeResult, offerResult] = await Promise.all([
           getMyJobScansRequest({ limit: 50 }),
           getResumeHistoryRequest({ limit: 5 }),
+          getOfferLetterHistoryRequest({ limit: 5 }),
         ]);
 
         if (!active) return;
@@ -65,6 +76,15 @@ export default function DashboardPage() {
           resumeResult?.data?.stats || {
             totalAnalyses: 0,
             avgAtsScore: null,
+          },
+        );
+        setOffers(offerResult?.data?.analyses || []);
+        setOfferStats(
+          offerResult?.data?.stats || {
+            totalAnalyses: 0,
+            lowCount: 0,
+            mediumCount: 0,
+            highCount: 0,
           },
         );
       } catch (error) {
@@ -225,6 +245,109 @@ export default function DashboardPage() {
                       <td className="px-5 py-3.5 text-right">
                         <Link
                           to={`/dashboard/resume-analyzer?analysis=${item.id}`}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
+                        >
+                          View
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Recent Offer Verifications */}
+      <section aria-labelledby="recent-offers-heading">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] px-5 py-4">
+            <div>
+              <h2
+                id="recent-offers-heading"
+                className="text-base font-semibold tracking-tight text-[#000000]"
+              >
+                Recent Offer Verifications
+              </h2>
+              <p className="mt-0.5 text-xs text-neutral-500">
+                {offerStats?.totalAnalyses
+                  ? `${offerStats.totalAnalyses} saved · ${offerStats.highCount || 0} high risk`
+                  : 'Your saved preliminary offer letter checks'}
+              </p>
+            </div>
+            <Link
+              to="/dashboard/offer-verifier"
+              className="text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
+            >
+              Verify offer
+            </Link>
+          </div>
+
+          {!isLoading && !loadError && offers.length === 0 ? (
+            <div className="px-6 py-10 text-center">
+              <FileCheck2 className="mx-auto h-5 w-5 text-neutral-400" strokeWidth={1.75} />
+              <p className="mt-3 text-sm font-medium text-[#000000]">No offer verifications yet</p>
+              <p className="mt-1 text-xs text-neutral-500">
+                Upload a PDF or DOCX offer letter to inspect clauses and compensation terms.
+              </p>
+              <Link
+                to="/dashboard/offer-verifier"
+                className="mt-4 inline-flex items-center rounded-md bg-[#000000] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-neutral-800"
+              >
+                Verify Offer Letter
+              </Link>
+            </div>
+          ) : offers.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-600">
+                    <th scope="col" className="px-5 py-3">
+                      Document
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Score
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Risk Level
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Date
+                    </th>
+                    <th scope="col" className="px-5 py-3 text-right">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E5E5E5] text-sm">
+                  {offers.map((item) => (
+                    <tr key={item.id} className="transition-colors hover:bg-[#FAFAFA]">
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-[#000000]">{item.originalFileName}</p>
+                        <p className="text-xs text-neutral-500">
+                          {item.extractedDetails?.companyName || 'Company not stated'}
+                        </p>
+                      </td>
+                      <td className="px-5 py-3.5 font-mono text-xs tabular-nums text-[#000000]">
+                        {item.riskScore} / 100
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span
+                          className={`inline-flex rounded px-2 py-0.5 font-mono text-[11px] font-medium ${
+                            riskPillStyles[item.riskLevel] || riskPillStyles.Medium
+                          }`}
+                        >
+                          {item.riskLevel}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 font-mono text-xs whitespace-nowrap text-neutral-600">
+                        {formatShortDate(item.createdAt)}
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <Link
+                          to={`/dashboard/offer-verifier?offer=${item.id}`}
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
                         >
                           View

@@ -30,15 +30,15 @@ function sanitizeExtractedText(rawText) {
     .trim();
 }
 
-export function sanitizeOriginalFileName(fileName) {
-  const base = path.basename(String(fileName || 'resume.pdf'));
+export function sanitizeOriginalFileName(fileName, fallback = 'document.pdf') {
+  const base = path.basename(String(fileName || fallback));
   const cleaned = base.replace(/[^\w.\- ()]/g, '_').trim();
-  return cleaned.slice(0, 200) || 'resume';
+  return cleaned.slice(0, 200) || fallback;
 }
 
-export async function extractResumeText(file) {
+export async function extractDocumentText(file, docLabel = 'document') {
   if (!file || !Buffer.isBuffer(file.buffer) || file.buffer.length === 0) {
-    throw new ApiError(400, 'Uploaded resume file is empty.');
+    throw new ApiError(400, `Uploaded ${docLabel} file is empty.`);
   }
 
   const ext = path.extname(file.originalname || '').toLowerCase();
@@ -54,13 +54,19 @@ export async function extractResumeText(file) {
       const result = await parser.getText();
       rawText = result?.text || '';
     } catch {
-      throw new ApiError(422, 'Could not read this PDF file. It may be corrupted or password-protected.');
+      throw new ApiError(
+        422,
+        'Could not read this PDF file. It may be corrupted or password-protected.',
+      );
     } finally {
       await parser.destroy().catch(() => {});
     }
   } else if (ext === '.docx') {
     if (!isDocxBuffer(file.buffer)) {
-      throw new ApiError(400, 'Invalid DOCX file signature. Please upload a genuine DOCX document.');
+      throw new ApiError(
+        400,
+        'Invalid DOCX file signature. Please upload a genuine DOCX document.',
+      );
     }
 
     try {
@@ -70,7 +76,7 @@ export async function extractResumeText(file) {
       throw new ApiError(422, 'Could not read this DOCX file. It may be corrupted or unreadable.');
     }
   } else {
-    throw new ApiError(400, 'Unsupported file format. Upload a PDF or DOCX resume.');
+    throw new ApiError(400, `Unsupported file format. Upload a PDF or DOCX ${docLabel}.`);
   }
 
   const cleaned = sanitizeExtractedText(rawText);
@@ -78,7 +84,7 @@ export async function extractResumeText(file) {
   if (cleaned.length < MIN_EXTRACTED_RESUME_CHARS) {
     throw new ApiError(
       422,
-      'Not enough readable text was found in this document. Scanned image-only resumes are not supported yet.',
+      `Not enough readable text was found in this ${docLabel}. Scanned image-only documents are not supported yet.`,
     );
   }
 
@@ -87,4 +93,8 @@ export async function extractResumeText(file) {
     text: wasTruncated ? cleaned.slice(0, MAX_EXTRACTED_RESUME_CHARS) : cleaned,
     wasTruncated,
   };
+}
+
+export function extractResumeText(file) {
+  return extractDocumentText(file, 'resume');
 }

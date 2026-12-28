@@ -8,6 +8,7 @@ import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
 import healthRoutes from './routes/healthRoutes.js';
 import jobScanRoutes from './routes/jobScanRoutes.js';
+import offerLetterRoutes from './routes/offerLetterRoutes.js';
 import resumeRoutes from './routes/resumeRoutes.js';
 import routes from './routes/index.js';
 import { logger } from './utils/logger.js';
@@ -23,6 +24,7 @@ app.use(pinoHttp({ logger }));
 
 app.use('/api/health', healthRoutes);
 app.use('/api/jobs', jobScanRoutes);
+app.use('/api/offer-letters', offerLetterRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/v1', routes);
 

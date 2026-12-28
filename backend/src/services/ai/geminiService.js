@@ -9,6 +9,10 @@ import {
   JOB_SCAM_SYSTEM_INSTRUCTION,
 } from './prompts/jobScamPrompt.js';
 import {
+  buildOfferLetterUserPrompt,
+  OFFER_LETTER_SYSTEM_INSTRUCTION,
+} from './prompts/offerLetterPrompt.js';
+import {
   buildResumeUserPrompt,
   RESUME_SYSTEM_INSTRUCTION,
 } from './prompts/resumePrompt.js';
@@ -282,5 +286,132 @@ export async function analyzeResumeWithGemini({ resumeText, targetJobRole, wasTr
     sectionFeedback: validated.data.sectionFeedback,
     recommendations: validated.data.recommendations,
     keywordSuggestions: validated.data.keywordSuggestions,
+  };
+}
+
+const geminiOfferAnalysisSchema = z.object({
+  riskScore: z.number().min(0).max(100),
+  riskLevel: z.enum(['Low', 'Medium', 'High']),
+  summary: z.string().trim().min(10).max(2000),
+  extractedDetails: z.object({
+    companyName: z.string().trim().max(200),
+    candidateName: z.string().trim().max(200),
+    designation: z.string().trim().max(200),
+    salary: z.string().trim().max(200),
+    joiningDate: z.string().trim().max(120),
+  }),
+  redFlags: z.array(z.string().trim().min(1).max(400)).max(15),
+  positiveSignals: z.array(z.string().trim().min(1).max(400)).max(15),
+  suspiciousClauses: z.array(z.string().trim().min(1).max(400)).max(15),
+  recommendations: z.array(z.string().trim().min(1).max(400)).max(15),
+});
+
+const geminiOfferResponseSchema = {
+  type: Type.OBJECT,
+  properties: {
+    riskScore: {
+      type: Type.INTEGER,
+      description: 'Preliminary risk score from 0 (lowest) to 100 (highest).',
+    },
+    riskLevel: {
+      type: Type.STRING,
+      enum: ['Low', 'Medium', 'High'],
+    },
+    summary: { type: Type.STRING },
+    extractedDetails: {
+      type: Type.OBJECT,
+      properties: {
+        companyName: { type: Type.STRING },
+        candidateName: { type: Type.STRING },
+        designation: { type: Type.STRING },
+        salary: { type: Type.STRING },
+        joiningDate: { type: Type.STRING },
+      },
+      required: ['companyName', 'candidateName', 'designation', 'salary', 'joiningDate'],
+    },
+    redFlags: { type: Type.ARRAY, items: { type: Type.STRING } },
+    positiveSignals: { type: Type.ARRAY, items: { type: Type.STRING } },
+    suspiciousClauses: { type: Type.ARRAY, items: { type: Type.STRING } },
+    recommendations: { type: Type.ARRAY, items: { type: Type.STRING } },
+  },
+  required: [
+    'riskScore',
+    'riskLevel',
+    'summary',
+    'extractedDetails',
+    'redFlags',
+    'positiveSignals',
+    'suspiciousClauses',
+    'recommendations',
+  ],
+};
+
+export async function analyzeOfferLetterWithGemini({
+  documentText,
+  companyWebsite,
+  recruiterEmail,
+  wasTruncated,
+}) {
+  const client = getGeminiClient();
+
+  let response;
+  try {
+    response = await client.models.generateContent({
+      model: env.GEMINI_MODEL,
+      contents: buildOfferLetterUserPrompt({
+        documentText,
+        companyWebsite,
+        recruiterEmail,
+        wasTruncated,
+      }),
+      config: {
+        systemInstruction: OFFER_LETTER_SYSTEM_INSTRUCTION,
+        responseMimeType: 'application/json',
+        responseSchema: geminiOfferResponseSchema,
+        temperature: 0.2,
+      },
+    });
+  } catch (error) {
+    logger.error(
+      {
+        status: error?.status || error?.statusCode || null,
+        name: error?.name || 'Error',
+        message: sanitizeErrorMessage(error?.message),
+      },
+      'Gemini offer-letter analysis request failed',
+    );
+    throw mapProviderError(error);
+  }
+
+  const rawText = response?.text;
+  if (!rawText) {
+    throw new ApiError(502, 'AI provider returned an empty response. Please try again.');
+  }
+
+  let parsedJson;
+  try {
+    parsedJson = JSON.parse(rawText);
+  } catch {
+    logger.error('Failed to parse JSON offer-letter response from Gemini');
+    throw new ApiError(502, 'AI provider returned malformed JSON. Please try again.');
+  }
+
+  const validated = geminiOfferAnalysisSchema.safeParse(parsedJson);
+  if (!validated.success) {
+    logger.error('Gemini offer-letter response failed schema validation');
+    throw new ApiError(502, 'AI provider returned an unexpected response format. Please try again.');
+  }
+
+  const normalizedScore = Math.round(validated.data.riskScore);
+
+  return {
+    riskScore: normalizedScore,
+    riskLevel: deriveRiskLevel(normalizedScore),
+    summary: validated.data.summary,
+    extractedDetails: validated.data.extractedDetails,
+    redFlags: validated.data.redFlags,
+    positiveSignals: validated.data.positiveSignals,
+    suspiciousClauses: validated.data.suspiciousClauses,
+    recommendations: validated.data.recommendations,
   };
 }
