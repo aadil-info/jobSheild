@@ -226,7 +226,7 @@ export default function NotificationsPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={140}
-                  placeholder="e.g. Follow up with Acme HR"
+                  placeholder="Enter reminder title"
                   className="w-full rounded-md border border-[#E5E5E5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#000000] placeholder:text-neutral-400 focus:border-[#000000] focus:outline-none"
                 />
               </div>
@@ -260,7 +260,7 @@ export default function NotificationsPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 maxLength={1000}
-                placeholder="Add details or notes for this reminder..."
+                placeholder="Enter reminder message"
                 className="w-full resize-y rounded-md border border-[#E5E5E5] bg-[#FFFFFF] px-3 py-2 text-sm text-[#000000] placeholder:text-neutral-400 focus:border-[#000000] focus:outline-none"
               />
             </div>

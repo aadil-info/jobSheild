@@ -97,7 +97,7 @@ export default function RegisterPage() {
           label="Full name"
           type="text"
           autoComplete="name"
-          placeholder="Your full name"
+          placeholder="Enter your full name"
           error={errors.name?.message}
           registration={register('name')}
         />
@@ -107,7 +107,7 @@ export default function RegisterPage() {
           label="Email address"
           type="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           error={errors.email?.message}
           registration={register('email')}
         />

@@ -168,7 +168,7 @@ export default function JobDetectorPage() {
             <FormField
               id="job-title"
               label="Job title"
-              placeholder="e.g. Frontend Developer"
+              placeholder="Enter job title"
               error={errors.jobTitle?.message}
               registration={register('jobTitle')}
             />
@@ -176,7 +176,7 @@ export default function JobDetectorPage() {
             <FormField
               id="company-name"
               label="Company name"
-              placeholder="e.g. Acme Technologies"
+              placeholder="Enter company name"
               error={errors.companyName?.message}
               registration={register('companyName')}
             />
@@ -193,7 +193,7 @@ export default function JobDetectorPage() {
               <textarea
                 id="job-description"
                 rows={7}
-                placeholder="Paste the full job description, pay details, responsibilities, and any recruiter instructions..."
+                placeholder="Paste the job description"
                 aria-invalid={Boolean(errors.jobDescription)}
                 aria-describedby={errors.jobDescription ? 'job-description-error' : undefined}
                 className={`w-full resize-y rounded-md border bg-[#FFFFFF] px-3.5 py-2.5 text-sm leading-relaxed text-[#000000] placeholder:text-neutral-400 transition-colors focus:border-[#000000] focus:outline-none ${
@@ -212,7 +212,7 @@ export default function JobDetectorPage() {
               id="job-url"
               label="Job posting URL (optional)"
               type="url"
-              placeholder="https://company.com/careers/role"
+              placeholder="Enter job posting URL"
               error={errors.jobUrl?.message}
               registration={register('jobUrl')}
             />
@@ -221,7 +221,7 @@ export default function JobDetectorPage() {
               id="recruiter-email"
               label="Recruiter email (optional)"
               type="email"
-              placeholder="recruiter@company.com"
+              placeholder="Enter recruiter email"
               error={errors.recruiterEmail?.message}
               registration={register('recruiterEmail')}
             />

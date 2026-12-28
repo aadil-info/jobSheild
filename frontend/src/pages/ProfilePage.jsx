@@ -492,7 +492,7 @@ export default function ProfilePage() {
               type="text"
               value={form.name}
               onChange={(e) => handlePersonalChange('name', e.target.value)}
-              placeholder="Your full name"
+              placeholder="Enter your full name"
               required
               error={fieldErrors.name}
             />
@@ -515,7 +515,7 @@ export default function ProfilePage() {
               type="tel"
               value={form.phone}
               onChange={(e) => handlePersonalChange('phone', e.target.value)}
-              placeholder="+1 (555) 000-0000"
+              placeholder="Enter phone number"
               error={fieldErrors.phone}
             />
 
@@ -525,7 +525,7 @@ export default function ProfilePage() {
               type="text"
               value={form.location}
               onChange={(e) => handlePersonalChange('location', e.target.value)}
-              placeholder="City, Country"
+              placeholder="Enter location"
               error={fieldErrors.location}
             />
 
@@ -536,7 +536,7 @@ export default function ProfilePage() {
                 type="text"
                 value={form.headline}
                 onChange={(e) => handlePersonalChange('headline', e.target.value)}
-                placeholder="e.g. Full Stack Engineer focused on TypeScript & Node.js"
+                placeholder="Enter professional headline"
                 error={fieldErrors.headline}
               />
             </div>
@@ -556,7 +556,7 @@ export default function ProfilePage() {
                 maxLength={1500}
                 value={form.about}
                 onChange={(e) => handlePersonalChange('about', e.target.value)}
-                placeholder="Share a brief summary of your background, goals, and strengths."
+                placeholder="Write a short summary"
                 className={inputBaseClass}
               />
               {fieldErrors.about && (
@@ -586,7 +586,7 @@ export default function ProfilePage() {
               type="text"
               value={form.career.currentRole}
               onChange={(e) => handleCareerChange('currentRole', e.target.value)}
-              placeholder="e.g. Software Developer"
+              placeholder="Enter current job role"
               error={fieldErrors['career.currentRole']}
             />
 
@@ -596,7 +596,7 @@ export default function ProfilePage() {
               type="text"
               value={form.career.targetRole}
               onChange={(e) => handleCareerChange('targetRole', e.target.value)}
-              placeholder="e.g. Senior Backend Engineer"
+              placeholder="Enter target job role"
               error={fieldErrors['career.targetRole']}
             />
 
@@ -633,7 +633,7 @@ export default function ProfilePage() {
               type="text"
               value={form.career.preferredLocation}
               onChange={(e) => handleCareerChange('preferredLocation', e.target.value)}
-              placeholder="e.g. Remote, Bengaluru, London"
+              placeholder="Enter preferred location"
               error={fieldErrors['career.preferredLocation']}
             />
 
@@ -644,7 +644,7 @@ export default function ProfilePage() {
               type="text"
               value={form.career.expectedSalary}
               onChange={(e) => handleCareerChange('expectedSalary', e.target.value)}
-              placeholder="e.g. $90,000 - $110,000 / year"
+              placeholder="Enter expected salary"
               error={fieldErrors['career.expectedSalary']}
             />
 
@@ -654,7 +654,7 @@ export default function ProfilePage() {
               type="url"
               value={form.career.linkedinUrl}
               onChange={(e) => handleCareerChange('linkedinUrl', e.target.value)}
-              placeholder="https://linkedin.com/in/your-handle"
+              placeholder="Enter LinkedIn URL"
               error={fieldErrors['career.linkedinUrl']}
             />
 
@@ -664,7 +664,7 @@ export default function ProfilePage() {
               type="url"
               value={form.career.githubUrl}
               onChange={(e) => handleCareerChange('githubUrl', e.target.value)}
-              placeholder="https://github.com/your-handle"
+              placeholder="Enter GitHub URL"
               error={fieldErrors['career.githubUrl']}
             />
 
@@ -674,7 +674,7 @@ export default function ProfilePage() {
               type="url"
               value={form.career.portfolioUrl}
               onChange={(e) => handleCareerChange('portfolioUrl', e.target.value)}
-              placeholder="https://yourportfolio.com"
+              placeholder="Enter portfolio URL"
               error={fieldErrors['career.portfolioUrl']}
             />
 
@@ -696,7 +696,7 @@ export default function ProfilePage() {
                   value={skillInput}
                   onChange={(e) => setSkillInput(e.target.value)}
                   onKeyDown={handleSkillKeyDown}
-                  placeholder="Add a skill (e.g. React, MongoDB) and press Enter"
+                  placeholder="Enter a technical skill"
                   className={inputBaseClass}
                 />
                 <Button type="button" variant="secondary" onClick={handleAddSkill}>

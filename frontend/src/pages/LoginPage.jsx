@@ -125,7 +125,7 @@ export default function LoginPage() {
           label="Email address"
           type="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           error={errors.email?.message}
           registration={register('email')}
         />

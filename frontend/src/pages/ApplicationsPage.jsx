@@ -204,7 +204,7 @@ export default function ApplicationsPage() {
               setPage(1);
               setSearch(e.target.value);
             }}
-            placeholder="Search company, role, location, or recruiter..."
+            placeholder="Search applications"
             aria-label="Search applications"
             className="w-full rounded-md border border-[#E5E5E5] bg-[#FFFFFF] py-2 pr-3 pl-9 text-sm text-[#000000] placeholder:text-neutral-400 focus:border-[#000000] focus:outline-none"
           />

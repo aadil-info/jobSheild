@@ -234,7 +234,7 @@ export default function OfferVerifierPage() {
                 value={companyWebsite}
                 onChange={(e) => setCompanyWebsite(e.target.value)}
                 disabled={isVerifying}
-                placeholder="https://company.com"
+                placeholder="Enter company website URL"
                 className={`w-full rounded-md border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#000000] placeholder:text-neutral-400 transition-colors focus:border-[#000000] focus:outline-none disabled:opacity-50 ${
                   fieldErrors.companyWebsite ? 'border-[#000000]' : 'border-[#E5E5E5]'
                 }`}
@@ -259,7 +259,7 @@ export default function OfferVerifierPage() {
                 value={recruiterEmail}
                 onChange={(e) => setRecruiterEmail(e.target.value)}
                 disabled={isVerifying}
-                placeholder="hr@company.com"
+                placeholder="Enter recruiter email"
                 className={`w-full rounded-md border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#000000] placeholder:text-neutral-400 transition-colors focus:border-[#000000] focus:outline-none disabled:opacity-50 ${
                   fieldErrors.recruiterEmail ? 'border-[#000000]' : 'border-[#E5E5E5]'
                 }`}

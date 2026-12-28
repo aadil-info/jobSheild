@@ -395,7 +395,7 @@ export default function CareerAssistantPage() {
                   onKeyDown={handleKeyDown}
                   maxLength={MAX_MESSAGE_LENGTH}
                   disabled={isSending}
-                  placeholder="Ask about roadmaps, interviews, skills, or resume edits..."
+                  placeholder="Enter your message"
                   aria-label="Career question"
                   className="flex-1 resize-none rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#000000] placeholder:text-neutral-400 focus:border-[#000000] focus:outline-none disabled:opacity-50"
                 />

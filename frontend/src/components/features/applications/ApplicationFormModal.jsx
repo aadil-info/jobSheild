@@ -152,7 +152,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 </label>
                 <input
                   id="app-company"
-                  placeholder="e.g. Acme Corp"
+                  placeholder="Enter company name"
                   className={`${inputBase} ${errors.companyName ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                   {...register('companyName')}
                 />
@@ -167,7 +167,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 </label>
                 <input
                   id="app-title"
-                  placeholder="e.g. Software Engineer"
+                  placeholder="Enter job title"
                   className={`${inputBase} ${errors.jobTitle ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                   {...register('jobTitle')}
                 />
@@ -182,7 +182,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 </label>
                 <input
                   id="app-location"
-                  placeholder="e.g. Bengaluru, India"
+                  placeholder="Enter job location"
                   className={`${inputBase} ${errors.jobLocation ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                   {...register('jobLocation')}
                 />
@@ -215,7 +215,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 <input
                   id="app-url"
                   type="url"
-                  placeholder="https://company.com/careers/role"
+                  placeholder="Enter job posting URL"
                   className={`${inputBase} ${errors.jobUrl ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                   {...register('jobUrl')}
                 />
@@ -262,7 +262,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 </label>
                 <input
                   id="app-salary"
-                  placeholder="e.g. $90k – $110k"
+                  placeholder="Enter salary range"
                   className={`${inputBase} border-[#E5E5E5]`}
                   {...register('salaryRange')}
                 />
@@ -274,7 +274,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 </label>
                 <input
                   id="app-recruiter-name"
-                  placeholder="e.g. Priya Sharma"
+                  placeholder="Enter recruiter name"
                   className={`${inputBase} border-[#E5E5E5]`}
                   {...register('recruiterName')}
                 />
@@ -287,7 +287,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 <input
                   id="app-recruiter-email"
                   type="email"
-                  placeholder="recruiter@company.com"
+                  placeholder="Enter recruiter email"
                   className={`${inputBase} ${errors.recruiterEmail ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                   {...register('recruiterEmail')}
                 />
@@ -303,7 +303,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                 <textarea
                   id="app-description"
                   rows={3}
-                  placeholder="Key requirements or summary..."
+                  placeholder="Enter job description"
                   className={`${inputBase} resize-y border-[#E5E5E5]`}
                   {...register('jobDescription')}
                 />
@@ -336,7 +336,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                   <input
                     id="app-meeting-link"
                     type="url"
-                    placeholder="https://meet.example.com/..."
+                    placeholder="Enter meeting link"
                     className={`${inputBase} ${errors.interviewMeetingLink ? 'border-[#000000]' : 'border-[#E5E5E5]'}`}
                     {...register('interviewMeetingLink')}
                   />
@@ -354,7 +354,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
                   <textarea
                     id="app-interview-notes"
                     rows={2}
-                    placeholder="Topics to review, questions to ask the interviewer..."
+                    placeholder="Enter interview preparation notes"
                     className={`${inputBase} resize-y border-[#E5E5E5]`}
                     {...register('interviewNotes')}
                   />
@@ -370,7 +370,7 @@ export default function ApplicationFormModal({ isOpen, application, onClose, onS
               <textarea
                 id="app-notes"
                 rows={2}
-                placeholder="Referral context, follow-up reminders, or scan findings..."
+                placeholder="Enter notes"
                 className={`${inputBase} resize-y border-[#E5E5E5]`}
                 {...register('notes')}
               />

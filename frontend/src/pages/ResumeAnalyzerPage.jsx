@@ -161,7 +161,7 @@ export default function ResumeAnalyzerPage() {
                 value={targetJobRole}
                 onChange={(e) => setTargetJobRole(e.target.value)}
                 disabled={isAnalyzing}
-                placeholder="e.g. Frontend Developer"
+                placeholder="Enter target job role"
                 className="w-full rounded-md border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#000000] placeholder:text-neutral-400 transition-colors focus:border-[#000000] focus:outline-none disabled:opacity-50"
               />
             </div>
