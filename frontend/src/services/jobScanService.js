@@ -8,7 +8,7 @@ export async function analyzeJobRequest(payload) {
 }
 
 export async function getMyJobScansRequest(params = {}) {
-  const response = await apiClient.get('/jobs/scans', { params });
+  const response = await apiClient.get('/jobs/history', { params });
   return response.data;
 }
 

@@ -19,6 +19,7 @@ const router = Router();
 router.use(requireAuth);
 
 router.post('/analyze', aiRateLimiter, validate(analyzeJobSchema), analyzeJob);
+router.get('/history', validate(listScansQuerySchema, 'query'), getMyScans);
 router.get('/scans', validate(listScansQuerySchema, 'query'), getMyScans);
 router.get('/scans/:id', validate(scanIdParamSchema, 'params'), getScanById);
 router.delete('/scans/:id', validate(scanIdParamSchema, 'params'), deleteScan);

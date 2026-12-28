@@ -5,6 +5,7 @@ import {
   Info,
   Lightbulb,
   Mail,
+  RotateCcw,
   Trash2,
 } from 'lucide-react';
 
@@ -25,7 +26,12 @@ function formatDate(isoString) {
   });
 }
 
-export default function ScanResultCard({ scan, onDelete, isDeleting = false }) {
+export default function ScanResultCard({
+  scan,
+  onDelete,
+  onAnalyzeAnother,
+  isDeleting = false,
+}) {
   if (!scan) {
     return null;
   }
@@ -218,6 +224,19 @@ export default function ScanResultCard({ scan, onDelete, isDeleting = false }) {
             'This is a preliminary AI-generated risk assessment based solely on the information provided. It does not definitively prove a job is fraudulent or legitimate. Always verify companies and recruiters independently.'}
         </p>
       </div>
+
+      {onAnalyzeAnother && (
+        <div className="mt-5 flex justify-end border-t border-[#E5E5E5] pt-5">
+          <button
+            type="button"
+            onClick={onAnalyzeAnother}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-sm font-medium text-[#000000] transition-colors hover:border-[#000000]"
+          >
+            <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
+            Analyze another job
+          </button>
+        </div>
+      )}
     </article>
   );
 }

@@ -273,6 +273,12 @@ export default function JobDetectorPage() {
             <ScanResultCard
               scan={activeScan}
               onDelete={handleDeleteScan}
+              onAnalyzeAnother={() => {
+                setActiveScan(null);
+                setSearchParams({}, { replace: true });
+                reset();
+                document.getElementById('job-title')?.focus();
+              }}
               isDeleting={isDeletingId === activeScan.id}
             />
           ) : (
