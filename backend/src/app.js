@@ -7,6 +7,7 @@ import { corsOptions } from './config/cors.js';
 import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
 import healthRoutes from './routes/healthRoutes.js';
+import jobScanRoutes from './routes/jobScanRoutes.js';
 import routes from './routes/index.js';
 import { logger } from './utils/logger.js';
 
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(pinoHttp({ logger }));
 
 app.use('/api/health', healthRoutes);
+app.use('/api/jobs', jobScanRoutes);
 app.use('/api/v1', routes);
 
 app.use(notFoundMiddleware);

@@ -1,4 +1,4 @@
-export default function StatCard({ label, value, detail, icon: Icon }) {
+export default function StatCard({ label, value, detail, icon: Icon, badge }) {
   return (
     <article className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#000000]">
       <div className="flex items-start justify-between gap-3">
@@ -14,9 +14,11 @@ export default function StatCard({ label, value, detail, icon: Icon }) {
 
       <div className="mt-2 flex items-center justify-between gap-2">
         <p className="text-xs text-neutral-500">{detail}</p>
-        <span className="rounded border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-600">
-          Demo
-        </span>
+        {badge && (
+          <span className="rounded border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-600">
+            {badge}
+          </span>
+        )}
       </div>
     </article>
   );

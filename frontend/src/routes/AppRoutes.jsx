@@ -3,6 +3,7 @@ import ProtectedRoute from '../components/features/auth/ProtectedRoute.jsx';
 import PublicOnlyRoute from '../components/features/auth/PublicOnlyRoute.jsx';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
+import JobDetectorPage from '../pages/JobDetectorPage.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import ModulePlaceholderPage from '../pages/ModulePlaceholderPage.jsx';
@@ -38,7 +39,7 @@ export default function AppRoutes() {
         }
       >
         <Route index element={<DashboardPage />} />
-        <Route path="job-detector" element={<ModulePlaceholderPage moduleKey="job-detector" />} />
+        <Route path="job-detector" element={<JobDetectorPage />} />
         <Route
           path="resume-analyzer"
           element={<ModulePlaceholderPage moduleKey="resume-analyzer" />}
