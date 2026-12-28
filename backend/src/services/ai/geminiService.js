@@ -8,6 +8,10 @@ import {
   buildJobScamUserPrompt,
   JOB_SCAM_SYSTEM_INSTRUCTION,
 } from './prompts/jobScamPrompt.js';
+import {
+  buildResumeUserPrompt,
+  RESUME_SYSTEM_INSTRUCTION,
+} from './prompts/resumePrompt.js';
 
 const geminiJobAnalysisSchema = z.object({
   riskScore: z.number().min(0).max(100),
@@ -156,5 +160,127 @@ export async function analyzeJobWithGemini(jobInput) {
     redFlags: validated.data.redFlags,
     positiveSignals: validated.data.positiveSignals,
     recommendations: validated.data.recommendations,
+  };
+}
+
+const geminiResumeAnalysisSchema = z.object({
+  atsScore: z.number().min(0).max(100),
+  summary: z.string().trim().min(10).max(2000),
+  strengths: z.array(z.string().trim().min(1).max(400)).max(15),
+  weaknesses: z.array(z.string().trim().min(1).max(400)).max(15),
+  skills: z.array(z.string().trim().min(1).max(100)).max(40),
+  missingSkills: z.array(z.string().trim().min(1).max(100)).max(25),
+  sectionFeedback: z
+    .array(
+      z.object({
+        section: z.string().trim().min(1).max(100),
+        status: z.enum(['Strong', 'Needs Improvement', 'Missing']),
+        feedback: z.string().trim().min(1).max(1000),
+      }),
+    )
+    .max(12),
+  recommendations: z.array(z.string().trim().min(1).max(400)).max(15),
+  keywordSuggestions: z.array(z.string().trim().min(1).max(100)).max(25),
+});
+
+const geminiResumeResponseSchema = {
+  type: Type.OBJECT,
+  properties: {
+    atsScore: {
+      type: Type.INTEGER,
+      description: 'Estimated ATS readiness score from 0 to 100.',
+    },
+    summary: { type: Type.STRING },
+    strengths: { type: Type.ARRAY, items: { type: Type.STRING } },
+    weaknesses: { type: Type.ARRAY, items: { type: Type.STRING } },
+    skills: { type: Type.ARRAY, items: { type: Type.STRING } },
+    missingSkills: { type: Type.ARRAY, items: { type: Type.STRING } },
+    sectionFeedback: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          section: { type: Type.STRING },
+          status: {
+            type: Type.STRING,
+            enum: ['Strong', 'Needs Improvement', 'Missing'],
+          },
+          feedback: { type: Type.STRING },
+        },
+        required: ['section', 'status', 'feedback'],
+      },
+    },
+    recommendations: { type: Type.ARRAY, items: { type: Type.STRING } },
+    keywordSuggestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+  },
+  required: [
+    'atsScore',
+    'summary',
+    'strengths',
+    'weaknesses',
+    'skills',
+    'missingSkills',
+    'sectionFeedback',
+    'recommendations',
+    'keywordSuggestions',
+  ],
+};
+
+export async function analyzeResumeWithGemini({ resumeText, targetJobRole, wasTruncated }) {
+  const client = getGeminiClient();
+
+  let response;
+  try {
+    response = await client.models.generateContent({
+      model: env.GEMINI_MODEL,
+      contents: buildResumeUserPrompt({ resumeText, targetJobRole, wasTruncated }),
+      config: {
+        systemInstruction: RESUME_SYSTEM_INSTRUCTION,
+        responseMimeType: 'application/json',
+        responseSchema: geminiResumeResponseSchema,
+        temperature: 0.2,
+      },
+    });
+  } catch (error) {
+    logger.error(
+      {
+        status: error?.status || error?.statusCode || null,
+        name: error?.name || 'Error',
+        message: sanitizeErrorMessage(error?.message),
+      },
+      'Gemini resume analysis request failed',
+    );
+    throw mapProviderError(error);
+  }
+
+  const rawText = response?.text;
+  if (!rawText) {
+    throw new ApiError(502, 'AI provider returned an empty response. Please try again.');
+  }
+
+  let parsedJson;
+  try {
+    parsedJson = JSON.parse(rawText);
+  } catch {
+    logger.error('Failed to parse JSON resume response from Gemini');
+    throw new ApiError(502, 'AI provider returned malformed JSON. Please try again.');
+  }
+
+  const validated = geminiResumeAnalysisSchema.safeParse(parsedJson);
+  if (!validated.success) {
+    logger.error('Gemini resume response failed schema validation');
+    throw new ApiError(502, 'AI provider returned an unexpected response format. Please try again.');
+  }
+
+  return {
+    atsScore: Math.round(validated.data.atsScore),
+    summary: validated.data.summary,
+    strengths: validated.data.strengths,
+    weaknesses: validated.data.weaknesses,
+    skills: validated.data.skills,
+    missingSkills: validated.data.missingSkills,
+    sectionFeedback: validated.data.sectionFeedback,
+    recommendations: validated.data.recommendations,
+    keywordSuggestions: validated.data.keywordSuggestions,
   };
 }

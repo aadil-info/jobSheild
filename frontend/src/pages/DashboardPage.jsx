@@ -1,5 +1,13 @@
-import { AlertCircle, FolderKanban, ShieldAlert, ShieldCheck } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  FileText,
+  FolderKanban,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AnalyticsSection from '../components/features/dashboard/AnalyticsSection.jsx';
 import QuickActions from '../components/features/dashboard/QuickActions.jsx';
 import RecentActivityTable from '../components/features/dashboard/RecentActivityTable.jsx';
@@ -7,6 +15,16 @@ import StatCard from '../components/features/dashboard/StatCard.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getApiErrorMessage } from '../services/apiClient.js';
 import { getMyJobScansRequest } from '../services/jobScanService.js';
+import { getResumeHistoryRequest } from '../services/resumeService.js';
+
+function formatShortDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -14,31 +32,44 @@ export default function DashboardPage() {
 
   const [scans, setScans] = useState([]);
   const [stats, setStats] = useState(null);
+  const [resumes, setResumes] = useState([]);
+  const [resumeStats, setResumeStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     let active = true;
 
-    async function fetchScans() {
+    async function fetchDashboardData() {
       setIsLoading(true);
       setLoadError('');
       try {
-        const result = await getMyJobScansRequest({ limit: 50 });
-        if (active) {
-          setScans(result?.data?.scans || []);
-          setStats(
-            result?.data?.stats || {
-              totalScans: 0,
-              safeCount: 0,
-              mediumCount: 0,
-              riskyCount: 0,
-            },
-          );
-        }
+        const [jobResult, resumeResult] = await Promise.all([
+          getMyJobScansRequest({ limit: 50 }),
+          getResumeHistoryRequest({ limit: 5 }),
+        ]);
+
+        if (!active) return;
+
+        setScans(jobResult?.data?.scans || []);
+        setStats(
+          jobResult?.data?.stats || {
+            totalScans: 0,
+            safeCount: 0,
+            mediumCount: 0,
+            riskyCount: 0,
+          },
+        );
+        setResumes(resumeResult?.data?.analyses || []);
+        setResumeStats(
+          resumeResult?.data?.stats || {
+            totalAnalyses: 0,
+            avgAtsScore: null,
+          },
+        );
       } catch (error) {
         if (active) {
-          setLoadError(getApiErrorMessage(error, 'Unable to load scan statistics.'));
+          setLoadError(getApiErrorMessage(error, 'Unable to load dashboard records.'));
         }
       } finally {
         if (active) {
@@ -47,7 +78,7 @@ export default function DashboardPage() {
       }
     }
 
-    fetchScans();
+    fetchDashboardData();
     return () => {
       active = false;
     };
@@ -112,8 +143,102 @@ export default function DashboardPage() {
       {/* Analytics Charts */}
       <AnalyticsSection scans={scans} stats={stats} />
 
-      {/* Recent Scan History */}
+      {/* Recent Job Scans */}
       <RecentActivityTable scans={scans} isLoading={isLoading} error={loadError} />
+
+      {/* Recent Resume Analyses */}
+      <section aria-labelledby="recent-resumes-heading">
+        <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] px-5 py-4">
+            <div>
+              <h2
+                id="recent-resumes-heading"
+                className="text-base font-semibold tracking-tight text-[#000000]"
+              >
+                Recent Resume Analyses
+              </h2>
+              <p className="mt-0.5 text-xs text-neutral-500">
+                {resumeStats?.totalAnalyses
+                  ? `${resumeStats.totalAnalyses} saved · Avg est. ATS score ${resumeStats.avgAtsScore ?? '—'}/100`
+                  : 'Your saved resume feedback reports'}
+              </p>
+            </div>
+            <Link
+              to="/dashboard/resume-analyzer"
+              className="text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
+            >
+              Analyze resume
+            </Link>
+          </div>
+
+          {!isLoading && !loadError && resumes.length === 0 ? (
+            <div className="px-6 py-10 text-center">
+              <FileText className="mx-auto h-5 w-5 text-neutral-400" strokeWidth={1.75} />
+              <p className="mt-3 text-sm font-medium text-[#000000]">No resume reports yet</p>
+              <p className="mt-1 text-xs text-neutral-500">
+                Upload a PDF or DOCX resume to receive structured improvement notes.
+              </p>
+              <Link
+                to="/dashboard/resume-analyzer"
+                className="mt-4 inline-flex items-center rounded-md bg-[#000000] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-neutral-800"
+              >
+                Upload Resume
+              </Link>
+            </div>
+          ) : resumes.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-600">
+                    <th scope="col" className="px-5 py-3">
+                      File
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Target Role
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Est. ATS Score
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Date
+                    </th>
+                    <th scope="col" className="px-5 py-3 text-right">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E5E5E5] text-sm">
+                  {resumes.map((item) => (
+                    <tr key={item.id} className="transition-colors hover:bg-[#FAFAFA]">
+                      <td className="px-5 py-3.5 font-medium text-[#000000]">
+                        {item.originalFileName}
+                      </td>
+                      <td className="px-5 py-3.5 text-neutral-600">
+                        {item.targetJobRole || 'General review'}
+                      </td>
+                      <td className="px-5 py-3.5 font-mono text-xs tabular-nums text-[#000000]">
+                        {item.atsScore} / 100
+                      </td>
+                      <td className="px-5 py-3.5 font-mono text-xs whitespace-nowrap text-neutral-600">
+                        {formatShortDate(item.createdAt)}
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <Link
+                          to={`/dashboard/resume-analyzer?analysis=${item.id}`}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
+                        >
+                          View
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+      </section>
     </div>
   );
 }

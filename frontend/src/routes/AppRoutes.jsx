@@ -8,6 +8,7 @@ import LandingPage from '../pages/LandingPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import ModulePlaceholderPage from '../pages/ModulePlaceholderPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
+import ResumeAnalyzerPage from '../pages/ResumeAnalyzerPage.jsx';
 import SettingsPage from '../pages/SettingsPage.jsx';
 
 export default function AppRoutes() {
@@ -40,10 +41,7 @@ export default function AppRoutes() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="job-detector" element={<JobDetectorPage />} />
-        <Route
-          path="resume-analyzer"
-          element={<ModulePlaceholderPage moduleKey="resume-analyzer" />}
-        />
+        <Route path="resume-analyzer" element={<ResumeAnalyzerPage />} />
         <Route
           path="offer-verifier"
           element={<ModulePlaceholderPage moduleKey="offer-verifier" />}
