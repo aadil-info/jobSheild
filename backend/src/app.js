@@ -4,6 +4,7 @@ import express from 'express';
 import helmet from 'helmet';
 import pinoHttp from 'pino-http';
 import { corsOptions } from './config/cors.js';
+import { env } from './config/env.js';
 import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
 import { apiRateLimiter } from './middleware/rateLimitMiddleware.js';
@@ -24,6 +25,9 @@ import { logger } from './utils/logger.js';
 const app = express();
 
 app.disable('x-powered-by');
+if (env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
 app.use(
   helmet({

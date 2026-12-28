@@ -558,7 +558,7 @@ export default function SettingsPage() {
       {/* Delete Confirmation Modal */}
       {deleteModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-account-title"
@@ -568,7 +568,7 @@ export default function SettingsPage() {
             onClick={closeDeleteModal}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-full max-w-md rounded-xl border border-[#000000] bg-[#FFFFFF] p-6 shadow-lg">
+          <div className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#000000] bg-[#FFFFFF] p-6 shadow-lg">
             <h3
               id="delete-account-title"
               className="text-lg font-semibold tracking-tight text-[#000000]"
