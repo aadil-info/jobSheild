@@ -97,7 +97,7 @@ function ToggleRow({ id, title, description, checked, onChange }) {
 }
 
 export default function SettingsPage() {
-  const { user, logout, updateUser, clearSession } = useAuth();
+  const { user, openLogoutModal, isLoggingOut, updateUser, clearSession } = useAuth();
   const navigate = useNavigate();
 
   // Password change state
@@ -109,7 +109,6 @@ export default function SettingsPage() {
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   // Session state
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isLoggingOutAll, setIsLoggingOutAll] = useState(false);
   const [sessionError, setSessionError] = useState('');
 
@@ -131,15 +130,9 @@ export default function SettingsPage() {
   const [deleteError, setDeleteError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  async function handleLogout() {
+  function handleLogout() {
     setSessionError('');
-    setIsLoggingOut(true);
-    try {
-      await logout();
-      navigate('/login', { replace: true });
-    } finally {
-      setIsLoggingOut(false);
-    }
+    openLogoutModal();
   }
 
   async function handleLogoutAll() {

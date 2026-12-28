@@ -1,30 +1,23 @@
 import { useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { DASHBOARD_NAV_ITEMS } from '../../constants/dashboardData.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import DashboardSidebar from './DashboardSidebar.jsx';
 import DashboardTopbar from './DashboardTopbar.jsx';
 
 export default function DashboardLayout() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user, openLogoutModal, isLoggingOut } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const activeNav =
     DASHBOARD_NAV_ITEMS.find((item) =>
       item.end ? location.pathname === item.to : location.pathname.startsWith(item.to),
     ) || DASHBOARD_NAV_ITEMS[0];
 
-  async function handleLogout() {
-    setIsLoggingOut(true);
-    try {
-      await logout();
-      navigate('/login', { replace: true });
-    } finally {
-      setIsLoggingOut(false);
-    }
+  function handleLogout() {
+    setMobileOpen(false);
+    openLogoutModal();
   }
 
   return (

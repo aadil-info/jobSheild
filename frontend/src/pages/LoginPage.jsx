@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AuthLayout from '../components/features/auth/AuthLayout.jsx';
 import Button from '../components/ui/Button.jsx';
 import FormField from '../components/ui/FormField.jsx';
@@ -40,10 +40,8 @@ function getSafeRedirectPath(from) {
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const [serverError, setServerError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
   const [routeMessageDismissed, setRouteMessageDismissed] = useState(false);
 
   const {
@@ -62,18 +60,14 @@ export default function LoginPage() {
   const redirectPath = getSafeRedirectPath(location.state?.from);
   const routeMessage =
     typeof location.state?.message === 'string' ? location.state.message : '';
-  const displayedSuccess =
-    successMessage || (!routeMessageDismissed ? routeMessage : '');
+  const displayedSuccess = !routeMessageDismissed ? routeMessage : '';
 
   async function onSubmit(values) {
     setRouteMessageDismissed(true);
     setServerError('');
-    setSuccessMessage('');
 
     try {
-      await login(values);
-      setSuccessMessage('Signed in successfully. Redirecting...');
-      navigate(redirectPath, { replace: true });
+      await login(values, { redirectTo: redirectPath });
     } catch (error) {
       const fieldErrors = getApiFieldErrors(error);
       if (fieldErrors) {

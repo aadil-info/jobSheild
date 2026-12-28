@@ -17,6 +17,7 @@ const sizeStyles = {
 };
 
 export default function Button({
+  ref,
   variant = 'primary',
   size = 'md',
   to,
@@ -37,7 +38,7 @@ export default function Button({
 
   if (to) {
     return (
-      <Link to={to} className={classes} {...props}>
+      <Link ref={ref} to={to} className={classes} {...props}>
         {children}
       </Link>
     );
@@ -45,14 +46,14 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a ref={ref} href={href} className={classes} {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <button type={type} className={classes} {...props}>
+    <button ref={ref} type={type} className={classes} {...props}>
       {children}
     </button>
   );

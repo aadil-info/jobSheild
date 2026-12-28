@@ -36,3 +36,55 @@
     outline-offset: 2px;
   }
 }
+
+@keyframes auth-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auth-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.auth-fade-in {
+  animation: auth-fade-in 180ms ease-out forwards;
+}
+
+.auth-scale-in {
+  animation: auth-scale-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.auth-progress-bar {
+  transform-origin: left center;
+  animation-name: auth-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-fade-in,
+  .auth-scale-in,
+  .auth-progress-bar {
+    animation: none;
+  }
+}
