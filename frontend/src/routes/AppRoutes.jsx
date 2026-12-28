@@ -1,8 +1,8 @@
 import { Loader2 } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import GuestRoute from '../components/features/auth/GuestRoute.jsx';
 import ProtectedRoute from '../components/features/auth/ProtectedRoute.jsx';
-import PublicOnlyRoute from '../components/features/auth/PublicOnlyRoute.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
 
 const DashboardLayout = lazy(() => import('../components/layout/DashboardLayout.jsx'));
@@ -36,35 +36,42 @@ export default function AppRoutes() {
         <Route
           path="/login"
           element={
-            <PublicOnlyRoute>
+            <GuestRoute>
               <LoginPage />
-            </PublicOnlyRoute>
+            </GuestRoute>
           }
         />
         <Route
           path="/register"
           element={
-            <PublicOnlyRoute>
+            <GuestRoute>
               <RegisterPage />
-            </PublicOnlyRoute>
+            </GuestRoute>
           }
         />
         <Route
-          path="/dashboard"
           element={
             <ProtectedRoute>
               <DashboardLayout />
             </ProtectedRoute>
           }
         >
-          <Route index element={<DashboardPage />} />
-          <Route path="job-detector" element={<JobDetectorPage />} />
-          <Route path="resume-analyzer" element={<ResumeAnalyzerPage />} />
-          <Route path="offer-verifier" element={<OfferVerifierPage />} />
-          <Route path="applications" element={<ApplicationsPage />} />
-          <Route path="career" element={<CareerAssistantPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/job-detector" element={<JobDetectorPage />} />
+          <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+          <Route path="/offer-letter" element={<OfferVerifierPage />} />
+          <Route path="/applications" element={<ApplicationsPage />} />
+          <Route path="/career-assistant" element={<CareerAssistantPage />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+
+          <Route path="/dashboard/job-detector" element={<Navigate to="/job-detector" replace />} />
+          <Route path="/dashboard/resume-analyzer" element={<Navigate to="/resume-analyzer" replace />} />
+          <Route path="/dashboard/offer-verifier" element={<Navigate to="/offer-letter" replace />} />
+          <Route path="/dashboard/applications" element={<Navigate to="/applications" replace />} />
+          <Route path="/dashboard/career" element={<Navigate to="/career-assistant" replace />} />
+          <Route path="/dashboard/notifications" element={<Navigate to="/notifications" replace />} />
+          <Route path="/dashboard/settings" element={<Navigate to="/settings" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -21,11 +21,9 @@ export async function registerUser({ name, email, password }) {
   }
 
   const user = await User.create({ name, email, password });
-  const token = signAuthToken({ sub: user._id.toString(), role: user.role });
 
   return {
     user: user.toPublicJSON(),
-    token,
   };
 }
 

@@ -20,6 +20,8 @@ import {
   buildInterviewDedupeKey,
   runReminderSweep,
 } from '../src/services/reminderScheduler.js';
+import jwt from 'jsonwebtoken';
+import { env } from '../src/config/env.js';
 import { signAuthToken, verifyAuthToken } from '../src/utils/jwt.js';
 import { activityQuerySchema } from '../src/validators/analyticsValidator.js';
 import {
@@ -141,9 +143,24 @@ describe('Authentication & protected routes', () => {
     assert.equal(r2.status, 401);
   });
 
-  it('clears httpOnly auth cookie on logout', async () => {
+  it('rejects expired JWT cookies with 401 and sets no-store cache headers', async () => {
+    const expiredToken = jwt.sign(
+      { sub: '507f1f77bcf86cd799439011', role: 'user' },
+      env.JWT_SECRET,
+      { algorithm: 'HS256', expiresIn: '-1s' },
+    );
+
+    const res = await fetch(`${baseUrl}/api/v1/auth/me`, {
+      headers: { Cookie: `jobshield_token=${expiredToken}` },
+    });
+    assert.equal(res.status, 401);
+    assert.match(res.headers.get('cache-control') || '', /no-store/i);
+  });
+
+  it('clears httpOnly auth cookie on logout with no-store header', async () => {
     const res = await fetch(`${baseUrl}/api/v1/auth/logout`, { method: 'POST' });
     assert.equal(res.status, 200);
+    assert.match(res.headers.get('cache-control') || '', /no-store/i);
     const cookie = res.headers.get('set-cookie') || '';
     assert.match(cookie, /jobshield_token=;/);
     assert.match(cookie, /HttpOnly/i);

@@ -33,7 +33,7 @@ export default function RecentActivityTable({ scans = [], isLoading = false, err
             </p>
           </div>
           <Link
-            to="/dashboard/job-detector"
+            to="/job-detector"
             className="text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
           >
             New scan
@@ -59,7 +59,7 @@ export default function RecentActivityTable({ scans = [], isLoading = false, err
               Analyze a job posting in the Job Scam Detector to see real history here.
             </p>
             <Link
-              to="/dashboard/job-detector"
+              to="/job-detector"
               className="mt-4 inline-flex items-center rounded-md bg-[#000000] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-neutral-800"
             >
               Scan a Job
@@ -111,7 +111,7 @@ export default function RecentActivityTable({ scans = [], isLoading = false, err
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <Link
-                        to={`/dashboard/job-detector?scan=${row.id}`}
+                        to={`/job-detector?scan=${row.id}`}
                         className="inline-flex items-center gap-1 text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
                       >
                         View

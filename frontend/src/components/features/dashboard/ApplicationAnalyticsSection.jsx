@@ -46,7 +46,7 @@ export default function ApplicationAnalyticsSection({ appData, isLoading }) {
         </div>
 
         <Link
-          to="/dashboard/applications"
+          to="/applications"
           className="text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
         >
           Manage tracker

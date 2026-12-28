@@ -89,7 +89,7 @@ export default function DashboardTopbar({ title, user, onOpenMobileMenu, onLogou
 
               <div className="p-1.5">
                 <Link
-                  to="/dashboard/settings"
+                  to="/settings"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-[#F5F5F5] hover:text-[#000000]"

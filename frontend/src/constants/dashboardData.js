@@ -20,43 +20,43 @@ export const DASHBOARD_NAV_ITEMS = [
   },
   {
     label: 'Job Scam Detector',
-    to: '/dashboard/job-detector',
+    to: '/job-detector',
     icon: ShieldAlert,
     title: 'Job Scam Detector',
   },
   {
     label: 'Resume Analyzer',
-    to: '/dashboard/resume-analyzer',
+    to: '/resume-analyzer',
     icon: FileText,
     title: 'Resume Analyzer',
   },
   {
     label: 'Offer Letter Verification',
-    to: '/dashboard/offer-verifier',
+    to: '/offer-letter',
     icon: FileCheck2,
     title: 'Offer Letter Verification',
   },
   {
     label: 'Application Tracker',
-    to: '/dashboard/applications',
+    to: '/applications',
     icon: FolderKanban,
     title: 'Application Tracker',
   },
   {
     label: 'Career Assistant',
-    to: '/dashboard/career',
+    to: '/career-assistant',
     icon: MessageSquare,
     title: 'AI Career Assistant',
   },
   {
     label: 'Notifications',
-    to: '/dashboard/notifications',
+    to: '/notifications',
     icon: Bell,
     title: 'Notifications',
   },
   {
     label: 'Settings',
-    to: '/dashboard/settings',
+    to: '/settings',
     icon: Settings,
     title: 'Settings',
   },
@@ -98,25 +98,25 @@ export const QUICK_ACTIONS = [
   {
     label: 'Scan a Job',
     description: 'Check a posting or recruiter email for warning signals.',
-    to: '/dashboard/job-detector',
+    to: '/job-detector',
     icon: ShieldAlert,
   },
   {
     label: 'Analyze Resume',
     description: 'Review clarity, keywords, and target-role alignment.',
-    to: '/dashboard/resume-analyzer',
+    to: '/resume-analyzer',
     icon: FileText,
   },
   {
     label: 'Verify Offer Letter',
     description: 'Inspect clauses, compensation details, and deadlines.',
-    to: '/dashboard/offer-verifier',
+    to: '/offer-letter',
     icon: FileCheck2,
   },
   {
     label: 'Track Application',
     description: 'Log roles, interview stages, and follow-up notes.',
-    to: '/dashboard/applications',
+    to: '/applications',
     icon: FolderKanban,
   },
 ];
@@ -147,7 +147,7 @@ export const DEMO_RECENT_ACTIVITY = [
     risk: 'High Risk',
     riskTone: 'solid',
     date: 'Dec 27, 2026',
-    actionTo: '/dashboard/job-detector',
+    actionTo: '/job-detector',
   },
   {
     id: 'scan-2',
@@ -158,7 +158,7 @@ export const DEMO_RECENT_ACTIVITY = [
     risk: 'Review',
     riskTone: 'outlined',
     date: 'Dec 26, 2026',
-    actionTo: '/dashboard/offer-verifier',
+    actionTo: '/offer-letter',
   },
   {
     id: 'scan-3',
@@ -169,7 +169,7 @@ export const DEMO_RECENT_ACTIVITY = [
     risk: 'Safe',
     riskTone: 'muted',
     date: 'Dec 25, 2026',
-    actionTo: '/dashboard/job-detector',
+    actionTo: '/job-detector',
   },
   {
     id: 'scan-4',
@@ -180,7 +180,7 @@ export const DEMO_RECENT_ACTIVITY = [
     risk: 'Safe',
     riskTone: 'muted',
     date: 'Dec 24, 2026',
-    actionTo: '/dashboard/resume-analyzer',
+    actionTo: '/resume-analyzer',
   },
   {
     id: 'scan-5',
@@ -191,7 +191,7 @@ export const DEMO_RECENT_ACTIVITY = [
     risk: 'High Risk',
     riskTone: 'solid',
     date: 'Dec 22, 2026',
-    actionTo: '/dashboard/job-detector',
+    actionTo: '/job-detector',
   },
 ];
 

@@ -41,8 +41,11 @@ export default function RegisterPage() {
         email: values.email,
         password: values.password,
       });
-      setSuccessMessage('Account created. Redirecting to your workspace...');
-      navigate('/dashboard', { replace: true });
+      setSuccessMessage('Account created successfully. Please log in.');
+      navigate('/login', {
+        replace: true,
+        state: { message: 'Account created successfully. Please log in.' },
+      });
     } catch (error) {
       const fieldErrors = getApiFieldErrors(error);
       if (fieldErrors) {

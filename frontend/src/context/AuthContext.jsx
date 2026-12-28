@@ -44,15 +44,23 @@ export function AuthProvider({ children }) {
 
     hydrateSession();
 
+    function handlePageShow(event) {
+      if (event.persisted) {
+        setIsLoading(true);
+        refreshUser();
+      }
+    }
+
+    window.addEventListener('pageshow', handlePageShow);
+
     return () => {
       active = false;
+      window.removeEventListener('pageshow', handlePageShow);
     };
-  }, []);
+  }, [refreshUser]);
 
   const register = useCallback(async (payload) => {
-    const result = await registerRequest(payload);
-    setUser(result?.data?.user ?? null);
-    return result;
+    return registerRequest(payload);
   }, []);
 
   const login = useCallback(async (payload) => {

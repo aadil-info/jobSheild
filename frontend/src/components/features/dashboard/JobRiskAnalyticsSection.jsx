@@ -154,7 +154,7 @@ export default function JobRiskAnalyticsSection({ riskData, isLoading }) {
               Recent High-Risk Scans
             </h3>
             <Link
-              to="/dashboard/job-detector"
+              to="/job-detector"
               className="text-xs font-medium text-[#000000] underline-offset-4 hover:underline"
             >
               Open detector
@@ -184,7 +184,7 @@ export default function JobRiskAnalyticsSection({ riskData, isLoading }) {
                       {scan.riskScore}/100
                     </span>
                     <Link
-                      to={`/dashboard/job-detector?scan=${scan.id}`}
+                      to={`/job-detector?scan=${scan.id}`}
                       className="inline-flex items-center gap-1 text-xs font-medium text-[#000000] hover:underline"
                     >
                       View

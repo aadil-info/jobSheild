@@ -10,12 +10,41 @@ import { useAuth } from '../hooks/useAuth.js';
 import { getApiErrorMessage, getApiFieldErrors } from '../services/apiClient.js';
 import { loginSchema } from '../utils/authValidation.js';
 
+function getSafeRedirectPath(from) {
+  if (!from) return '/dashboard';
+
+  if (typeof from === 'string') {
+    if (
+      from.startsWith('/') &&
+      !from.startsWith('//') &&
+      from !== '/login' &&
+      from !== '/register'
+    ) {
+      return from;
+    }
+    return '/dashboard';
+  }
+
+  if (
+    typeof from.pathname === 'string' &&
+    from.pathname.startsWith('/') &&
+    !from.pathname.startsWith('//') &&
+    from.pathname !== '/login' &&
+    from.pathname !== '/register'
+  ) {
+    return `${from.pathname}${from.search || ''}${from.hash || ''}`;
+  }
+
+  return '/dashboard';
+}
+
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [serverError, setServerError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [routeMessageDismissed, setRouteMessageDismissed] = useState(false);
 
   const {
     register,
@@ -30,9 +59,14 @@ export default function LoginPage() {
     },
   });
 
-  const redirectPath = location.state?.from?.pathname || '/dashboard';
+  const redirectPath = getSafeRedirectPath(location.state?.from);
+  const routeMessage =
+    typeof location.state?.message === 'string' ? location.state.message : '';
+  const displayedSuccess =
+    successMessage || (!routeMessageDismissed ? routeMessage : '');
 
   async function onSubmit(values) {
+    setRouteMessageDismissed(true);
     setServerError('');
     setSuccessMessage('');
 
@@ -76,13 +110,13 @@ export default function LoginPage() {
           </div>
         )}
 
-        {successMessage && (
+        {displayedSuccess && (
           <div
             role="status"
             className="flex items-start gap-2.5 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-3.5 py-3 text-xs leading-relaxed text-[#000000]"
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
-            <span>{successMessage}</span>
+            <span>{displayedSuccess}</span>
           </div>
         )}
 

@@ -214,7 +214,7 @@ export default function NotificationDropdown() {
 
           <div className="border-t border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2.5 text-center">
             <Link
-              to="/dashboard/notifications"
+              to="/notifications"
               onClick={() => setIsOpen(false)}
               className="text-xs font-medium text-[#000000] hover:underline"
             >

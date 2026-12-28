@@ -4,7 +4,10 @@ import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 import { verifyAuthToken } from '../utils/jwt.js';
 
-export async function requireAuth(req, _res, next) {
+export async function requireAuth(req, res, next) {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.set('Pragma', 'no-cache');
+
   const token = req.cookies?.[AUTH_COOKIE_NAME];
 
   if (!token) {

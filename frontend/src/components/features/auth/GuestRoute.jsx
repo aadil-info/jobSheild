@@ -2,7 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth.js';
 
-export default function PublicOnlyRoute({ children }) {
+export default function GuestRoute({ children }) {
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
