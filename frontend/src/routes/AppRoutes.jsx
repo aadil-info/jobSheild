@@ -2,11 +2,11 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from '../components/features/auth/ProtectedRoute.jsx';
 import PublicOnlyRoute from '../components/features/auth/PublicOnlyRoute.jsx';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
+import ApplicationsPage from '../pages/ApplicationsPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import JobDetectorPage from '../pages/JobDetectorPage.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
-import ModulePlaceholderPage from '../pages/ModulePlaceholderPage.jsx';
 import OfferVerifierPage from '../pages/OfferVerifierPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import ResumeAnalyzerPage from '../pages/ResumeAnalyzerPage.jsx';
@@ -44,7 +44,7 @@ export default function AppRoutes() {
         <Route path="job-detector" element={<JobDetectorPage />} />
         <Route path="resume-analyzer" element={<ResumeAnalyzerPage />} />
         <Route path="offer-verifier" element={<OfferVerifierPage />} />
-        <Route path="applications" element={<ModulePlaceholderPage moduleKey="applications" />} />
+        <Route path="applications" element={<ApplicationsPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
