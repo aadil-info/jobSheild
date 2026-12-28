@@ -86,6 +86,7 @@ const offerLetterAnalysisSchema = new mongoose.Schema(
 );
 
 offerLetterAnalysisSchema.index({ userId: 1, createdAt: -1 });
+offerLetterAnalysisSchema.index({ userId: 1, riskLevel: 1, createdAt: -1 });
 
 offerLetterAnalysisSchema.methods.toPublicJSON = function toPublicJSON() {
   return {

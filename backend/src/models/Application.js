@@ -115,6 +115,7 @@ const applicationSchema = new mongoose.Schema(
 
 applicationSchema.index({ userId: 1, status: 1, applicationDate: -1 });
 applicationSchema.index({ userId: 1, applicationDate: -1 });
+applicationSchema.index({ userId: 1, interviewDate: 1 });
 
 applicationSchema.methods.toPublicJSON = function toPublicJSON() {
   return {

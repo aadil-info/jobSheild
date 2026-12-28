@@ -6,6 +6,7 @@ import pinoHttp from 'pino-http';
 import { corsOptions } from './config/cors.js';
 import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
@@ -25,6 +26,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(pinoHttp({ logger }));
 
 app.use('/api/health', healthRoutes);
+app.use('/api/analytics', analyticsRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/career', careerRoutes);
 app.use('/api/jobs', jobScanRoutes);

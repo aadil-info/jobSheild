@@ -93,6 +93,7 @@ const jobScanSchema = new mongoose.Schema(
 );
 
 jobScanSchema.index({ userId: 1, createdAt: -1 });
+jobScanSchema.index({ userId: 1, riskLevel: 1, createdAt: -1 });
 
 jobScanSchema.methods.toPublicJSON = function toPublicJSON() {
   return {
