@@ -35,6 +35,17 @@ import {
   createNotificationSchema,
   notificationIdParamSchema,
 } from '../src/validators/notificationValidator.js';
+import {
+  detectImageType,
+  isSafeAvatarKey,
+  resolveAvatarFilePath,
+} from '../src/services/avatarStorageService.js';
+import {
+  avatarFilenameParamSchema,
+  changePasswordSchema,
+  updatePreferencesSchema,
+  updateProfileSchema,
+} from '../src/validators/userValidator.js';
 import { analyzeOfferBodySchema } from '../src/validators/offerLetterValidator.js';
 
 let server;
@@ -119,6 +130,15 @@ describe('Authentication & protected routes', () => {
     ['PATCH', '/api/notifications/read-all'],
     ['PATCH', '/api/notifications/507f1f77bcf86cd799439011/read'],
     ['DELETE', '/api/notifications/507f1f77bcf86cd799439011'],
+    ['GET', '/api/users/profile'],
+    ['PUT', '/api/users/profile'],
+    ['POST', '/api/users/profile/avatar'],
+    ['GET', '/api/users/profile/avatar/00000000-0000-0000-0000-000000000000.png'],
+    ['DELETE', '/api/users/profile/avatar'],
+    ['PUT', '/api/users/password'],
+    ['POST', '/api/users/logout-all'],
+    ['PUT', '/api/users/preferences'],
+    ['DELETE', '/api/users/account'],
   ];
 
   it('rejects all protected endpoints with 401 when unauthenticated', async () => {
@@ -167,14 +187,26 @@ describe('Authentication & protected routes', () => {
     assert.match(cookie, /SameSite=Lax/i);
   });
 
-  it('never exposes password in User JSON or public DTO', () => {
+  it('never exposes password, tokenVersion, or avatar storage keys in User DTOs', () => {
     const user = new User({
       name: 'Audit User',
       email: 'audit@example.com',
       password: 'Password123',
+      tokenVersion: 3,
+      avatar: { key: '123e4567-e89b-12d3-a456-426614174000.png', mimeType: 'image/png' },
     });
-    assert.equal('password' in user.toJSON(), false);
-    assert.equal('password' in user.toPublicJSON(), false);
+    const json = user.toJSON();
+    const pub = user.toPublicJSON();
+    assert.equal('password' in json, false);
+    assert.equal('tokenVersion' in json, false);
+    assert.equal('avatar' in json, false);
+    assert.equal('password' in pub, false);
+    assert.equal('tokenVersion' in pub, false);
+    assert.equal('avatar' in pub, false);
+    assert.equal(
+      pub.avatarUrl,
+      '/api/v1/users/profile/avatar/123e4567-e89b-12d3-a456-426614174000.png',
+    );
   });
 });
 
@@ -344,5 +376,65 @@ describe('Domain validators, analytics buckets & reminder dedupe', () => {
     assert.equal(Application.schema.indexes().length, 3);
     assert.equal(CareerConversation.schema.indexes().length, 1);
     assert.equal(Notification.schema.indexes().length, 3);
+  });
+
+  it('enforces profile mass-assignment defenses, password rules, preferences, and avatar safety', () => {
+    // Forbidden fields rejected
+    assert.equal(updateProfileSchema.safeParse({ role: 'admin' }).success, false);
+    assert.equal(updateProfileSchema.safeParse({ password: 'Password123' }).success, false);
+    assert.equal(updateProfileSchema.safeParse({ tokenVersion: 0 }).success, false);
+    assert.equal(updateProfileSchema.safeParse({ email: 'evil@example.com' }).success, false);
+    assert.equal(updateProfileSchema.safeParse({}).success, false);
+    // Unsafe URLs rejected
+    assert.equal(
+      updateProfileSchema.safeParse({ career: { linkedinUrl: 'javascript:alert(1)' } }).success,
+      false,
+    );
+    // Skills deduplicated case-insensitively
+    const parsedProfile = updateProfileSchema.safeParse({
+      career: { skills: ['React', 'react', 'Node.js'] },
+    });
+    assert.equal(parsedProfile.success, true);
+    assert.deepEqual(parsedProfile.data.career.skills, ['React', 'Node.js']);
+
+    // Password change rules
+    assert.equal(
+      changePasswordSchema.safeParse({
+        currentPassword: 'Password123',
+        newPassword: 'Password123',
+      }).success,
+      false,
+    );
+    assert.equal(
+      changePasswordSchema.safeParse({
+        currentPassword: 'Password123',
+        newPassword: 'weak',
+      }).success,
+      false,
+    );
+
+    // Preferences rules
+    assert.equal(updatePreferencesSchema.safeParse({ role: 'admin' }).success, false);
+    assert.equal(updatePreferencesSchema.safeParse({ theme: 'neon' }).success, false);
+    assert.equal(
+      updatePreferencesSchema.safeParse({ interviewReminders: false, theme: 'dark' }).success,
+      true,
+    );
+
+    // Avatar filename & magic byte validation
+    assert.equal(isSafeAvatarKey('../../etc/passwd'), false);
+    assert.equal(isSafeAvatarKey('not-a-uuid.png'), false);
+    assert.equal(isSafeAvatarKey('123e4567-e89b-12d3-a456-426614174000.png'), true);
+    assert.throws(() => resolveAvatarFilePath('../secret.png'));
+    assert.equal(avatarFilenameParamSchema.safeParse({ filename: '../a.png' }).success, false);
+    assert.deepEqual(
+      detectImageType(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])),
+      { mimeType: 'image/png', ext: '.png' },
+    );
+    assert.deepEqual(
+      detectImageType(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0])),
+      { mimeType: 'image/jpeg', ext: '.jpg' },
+    );
+    assert.equal(detectImageType(Buffer.from('not really an image')), null);
   });
 });

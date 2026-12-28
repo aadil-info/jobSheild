@@ -32,10 +32,14 @@ export async function requireAuth(req, res, next) {
     return next(new ApiError(503, 'Database is not connected. Please configure MongoDB.'));
   }
 
-  const user = await User.findById(payload.sub);
+  const user = await User.findById(payload.sub).select('+tokenVersion +avatar.key');
 
   if (!user) {
     return next(new ApiError(401, 'Account no longer exists. Please log in again.'));
+  }
+
+  if ((payload.tv ?? 0) !== (user.tokenVersion ?? 0)) {
+    return next(new ApiError(401, 'Your session has been invalidated. Please log in again.'));
   }
 
   req.user = user.toPublicJSON();

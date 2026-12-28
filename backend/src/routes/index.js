@@ -8,6 +8,7 @@ import jobScanRoutes from './jobScanRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
 import offerLetterRoutes from './offerLetterRoutes.js';
 import resumeRoutes from './resumeRoutes.js';
+import userRoutes from './userRoutes.js';
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use('/jobs', jobScanRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/offer-letters', offerLetterRoutes);
 router.use('/resume', resumeRoutes);
+router.use('/users', userRoutes);
 
 export default router;

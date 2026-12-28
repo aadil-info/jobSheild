@@ -8,6 +8,7 @@ import {
   Settings,
   ShieldAlert,
   ShieldCheck,
+  User,
 } from 'lucide-react';
 
 export const DASHBOARD_NAV_ITEMS = [
@@ -55,10 +56,16 @@ export const DASHBOARD_NAV_ITEMS = [
     title: 'Notifications',
   },
   {
+    label: 'Profile',
+    to: '/profile',
+    icon: User,
+    title: 'User Profile',
+  },
+  {
     label: 'Settings',
     to: '/settings',
     icon: Settings,
-    title: 'Settings',
+    title: 'Account Settings',
   },
 ];
 

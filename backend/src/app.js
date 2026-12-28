@@ -17,6 +17,7 @@ import jobScanRoutes from './routes/jobScanRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import offerLetterRoutes from './routes/offerLetterRoutes.js';
 import resumeRoutes from './routes/resumeRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 import routes from './routes/index.js';
 import { logger } from './utils/logger.js';
 
@@ -47,6 +48,7 @@ app.use('/api/jobs', jobScanRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/offer-letters', offerLetterRoutes);
 app.use('/api/resume', resumeRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/v1', routes);
 
 app.use(notFoundMiddleware);

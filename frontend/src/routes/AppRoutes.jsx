@@ -13,6 +13,7 @@ const JobDetectorPage = lazy(() => import('../pages/JobDetectorPage.jsx'));
 const LoginPage = lazy(() => import('../pages/LoginPage.jsx'));
 const NotificationsPage = lazy(() => import('../pages/NotificationsPage.jsx'));
 const OfferVerifierPage = lazy(() => import('../pages/OfferVerifierPage.jsx'));
+const ProfilePage = lazy(() => import('../pages/ProfilePage.jsx'));
 const RegisterPage = lazy(() => import('../pages/RegisterPage.jsx'));
 const ResumeAnalyzerPage = lazy(() => import('../pages/ResumeAnalyzerPage.jsx'));
 const SettingsPage = lazy(() => import('../pages/SettingsPage.jsx'));
@@ -63,6 +64,7 @@ export default function AppRoutes() {
           <Route path="/applications" element={<ApplicationsPage />} />
           <Route path="/career-assistant" element={<CareerAssistantPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/settings" element={<SettingsPage />} />
 
           <Route path="/dashboard/job-detector" element={<Navigate to="/job-detector" replace />} />

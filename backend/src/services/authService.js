@@ -30,7 +30,7 @@ export async function registerUser({ name, email, password }) {
 export async function loginUser({ email, password }) {
   ensureDatabaseReady();
 
-  const user = await User.findOne({ email }).select('+password');
+  const user = await User.findOne({ email }).select('+password +tokenVersion +avatar.key');
   if (!user) {
     throw new ApiError(401, 'Invalid email or password.');
   }
@@ -40,7 +40,11 @@ export async function loginUser({ email, password }) {
     throw new ApiError(401, 'Invalid email or password.');
   }
 
-  const token = signAuthToken({ sub: user._id.toString(), role: user.role });
+  const token = signAuthToken({
+    sub: user._id.toString(),
+    role: user.role,
+    tv: user.tokenVersion ?? 0,
+  });
 
   return {
     user: user.toPublicJSON(),
