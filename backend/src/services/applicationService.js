@@ -120,19 +120,27 @@ export async function getApplicationById(userId, applicationId) {
 export async function updateApplication(userId, applicationId, payload) {
   ensureDatabaseReady();
 
-  const existing = await Application.findOne({ _id: applicationId, userId });
-  if (!existing) {
-    throw new ApiError(404, 'Application not found.');
+  // Only fetch prior document when status is changing to avoid an extra roundtrip.
+  let previousStatus = null;
+  if (payload.status !== undefined) {
+    const existing = await Application.findOne({ _id: applicationId, userId }).select('status');
+    if (!existing) {
+      throw new ApiError(404, 'Application not found.');
+    }
+    previousStatus = existing.status;
   }
 
-  const previousStatus = existing.status;
   const updated = await Application.findOneAndUpdate(
     { _id: applicationId, userId },
     { $set: normalizeDates(payload) },
     { new: true, runValidators: true },
   );
 
-  if (payload.status && payload.status !== previousStatus) {
+  if (!updated) {
+    throw new ApiError(404, 'Application not found.');
+  }
+
+  if (payload.status && previousStatus !== null && payload.status !== previousStatus) {
     await recordEventNotification(userId, {
       title: `Status updated: ${updated.jobTitle}`,
       message: `Application for ${updated.companyName} moved from ${previousStatus} to ${updated.status}.`,

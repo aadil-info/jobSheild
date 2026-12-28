@@ -7,7 +7,6 @@ const notificationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
-      index: true,
     },
     title: {
       type: String,
@@ -30,7 +29,6 @@ const notificationSchema = new mongoose.Schema(
     isRead: {
       type: Boolean,
       default: false,
-      index: true,
     },
     relatedResourceId: {
       type: String,
@@ -41,7 +39,6 @@ const notificationSchema = new mongoose.Schema(
     scheduledAt: {
       type: Date,
       default: null,
-      index: true,
     },
     dedupeKey: {
       type: String,

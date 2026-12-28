@@ -29,6 +29,9 @@ function getJwtSecret() {
   if (!env.JWT_SECRET) {
     throw new ApiError(500, 'Authentication service is not configured.');
   }
+  if (env.NODE_ENV === 'production' && /replace_with/i.test(env.JWT_SECRET)) {
+    throw new ApiError(500, 'Authentication service is misconfigured.');
+  }
   return env.JWT_SECRET;
 }
 

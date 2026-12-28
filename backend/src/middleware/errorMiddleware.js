@@ -6,11 +6,27 @@ function normalizeError(err) {
     return err;
   }
 
+  if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+    return {
+      statusCode: 400,
+      message: 'Invalid JSON request payload.',
+      isOperational: true,
+    };
+  }
+
+  if (err.type === 'entity.too.large') {
+    return {
+      statusCode: 413,
+      message: 'Request payload is too large.',
+      isOperational: true,
+    };
+  }
+
   if (err.code === 11000) {
-    const field = Object.keys(err.keyPattern || {})[0] || 'field';
+    const field = Object.keys(err.keyPattern || {})[0] || 'value';
     return {
       statusCode: 409,
-      message: `An account with this ${field} already exists.`,
+      message: `A record with this ${field} already exists.`,
       isOperational: true,
     };
   }
@@ -54,10 +70,11 @@ export function errorMiddleware(err, req, res, _next) {
 
   logger.error(
     {
-      err,
+      statusCode,
       method: req.method,
       url: req.originalUrl,
-      statusCode,
+      name: err?.name || 'Error',
+      message: String(err?.message || '').replace(/AIza[0-9A-Za-z_-]+/g, '[REDACTED]'),
     },
     'Request error',
   );

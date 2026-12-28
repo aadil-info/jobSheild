@@ -7,7 +7,6 @@ const applicationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
-      index: true,
     },
     companyName: {
       type: String,
@@ -54,14 +53,12 @@ const applicationSchema = new mongoose.Schema(
     applicationDate: {
       type: Date,
       required: true,
-      index: true,
     },
     status: {
       type: String,
       enum: APPLICATION_STATUSES,
       required: true,
       default: 'Saved',
-      index: true,
     },
     recruiterName: {
       type: String,

@@ -6,6 +6,8 @@ import pinoHttp from 'pino-http';
 import { corsOptions } from './config/cors.js';
 import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
+import { apiRateLimiter } from './middleware/rateLimitMiddleware.js';
+import { sanitizeRequestMiddleware } from './middleware/sanitizeMiddleware.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
@@ -19,14 +21,23 @@ import { logger } from './utils/logger.js';
 
 const app = express();
 
-app.use(helmet());
+app.disable('x-powered-by');
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'same-origin' },
+    referrerPolicy: { policy: 'no-referrer' },
+  }),
+);
 app.use(cors(corsOptions));
 app.use(cookieParser());
-app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+app.use(sanitizeRequestMiddleware);
 app.use(pinoHttp({ logger }));
 
 app.use('/api/health', healthRoutes);
+app.use('/api', apiRateLimiter);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/career', careerRoutes);

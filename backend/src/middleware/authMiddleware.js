@@ -21,7 +21,7 @@ export async function requireAuth(req, _res, next) {
     return next(new ApiError(401, 'Invalid or expired session. Please log in again.'));
   }
 
-  if (!payload?.sub) {
+  if (!payload?.sub || !mongoose.Types.ObjectId.isValid(String(payload.sub))) {
     return next(new ApiError(401, 'Invalid session token. Please log in again.'));
   }
 
