@@ -3,6 +3,7 @@ import {
   FileText,
   FolderKanban,
   LayoutDashboard,
+  MessageSquare,
   Settings,
   ShieldAlert,
   ShieldCheck,
@@ -39,6 +40,12 @@ export const DASHBOARD_NAV_ITEMS = [
     to: '/dashboard/applications',
     icon: FolderKanban,
     title: 'Application Tracker',
+  },
+  {
+    label: 'Career Assistant',
+    to: '/dashboard/career',
+    icon: MessageSquare,
+    title: 'AI Career Assistant',
   },
   {
     label: 'Settings',

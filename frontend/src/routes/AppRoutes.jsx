@@ -3,6 +3,7 @@ import ProtectedRoute from '../components/features/auth/ProtectedRoute.jsx';
 import PublicOnlyRoute from '../components/features/auth/PublicOnlyRoute.jsx';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 import ApplicationsPage from '../pages/ApplicationsPage.jsx';
+import CareerAssistantPage from '../pages/CareerAssistantPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import JobDetectorPage from '../pages/JobDetectorPage.jsx';
 import LandingPage from '../pages/LandingPage.jsx';
@@ -45,6 +46,7 @@ export default function AppRoutes() {
         <Route path="resume-analyzer" element={<ResumeAnalyzerPage />} />
         <Route path="offer-verifier" element={<OfferVerifierPage />} />
         <Route path="applications" element={<ApplicationsPage />} />
+        <Route path="career" element={<CareerAssistantPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

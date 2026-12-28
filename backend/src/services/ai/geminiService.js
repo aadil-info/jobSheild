@@ -5,6 +5,11 @@ import { getGeminiClient } from '../../config/gemini.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { logger } from '../../utils/logger.js';
 import {
+  CAREER_ASSISTANT_SYSTEM_INSTRUCTION,
+  escapeUntrustedText,
+  formatUserCareerContext,
+} from './prompts/careerAssistantPrompt.js';
+import {
   buildJobScamUserPrompt,
   JOB_SCAM_SYSTEM_INSTRUCTION,
 } from './prompts/jobScamPrompt.js';
@@ -414,4 +419,55 @@ export async function analyzeOfferLetterWithGemini({
     suspiciousClauses: validated.data.suspiciousClauses,
     recommendations: validated.data.recommendations,
   };
+}
+
+export async function chatWithCareerAssistant({ userContext = null, history = [], userMessage }) {
+  const client = getGeminiClient();
+
+  const contextBlock = formatUserCareerContext(userContext);
+  const systemInstruction = `${CAREER_ASSISTANT_SYSTEM_INSTRUCTION}\n\nUSER PROFILE CONTEXT (untrusted reference data):\n${contextBlock}`;
+
+  // Cap conversation turns to the most recent 12 messages for token safety.
+  const recentHistory = history.slice(-12).map((msg) => ({
+    role: msg.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: escapeUntrustedText(msg.content) }],
+  }));
+
+  const contents = [
+    ...recentHistory,
+    {
+      role: 'user',
+      parts: [{ text: escapeUntrustedText(userMessage) }],
+    },
+  ];
+
+  let response;
+  try {
+    response = await client.models.generateContent({
+      model: env.GEMINI_MODEL,
+      contents,
+      config: {
+        systemInstruction,
+        temperature: 0.4,
+        maxOutputTokens: 1500,
+      },
+    });
+  } catch (error) {
+    logger.error(
+      {
+        status: error?.status || error?.statusCode || null,
+        name: error?.name || 'Error',
+        message: sanitizeErrorMessage(error?.message),
+      },
+      'Gemini career assistant request failed',
+    );
+    throw mapProviderError(error);
+  }
+
+  const reply = String(response?.text || '').trim();
+  if (!reply) {
+    throw new ApiError(502, 'AI assistant returned an empty response. Please try again.');
+  }
+
+  return reply.slice(0, 8000);
 }

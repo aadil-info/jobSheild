@@ -7,6 +7,7 @@ import { corsOptions } from './config/cors.js';
 import { errorMiddleware } from './middleware/errorMiddleware.js';
 import { notFoundMiddleware } from './middleware/notFoundMiddleware.js';
 import applicationRoutes from './routes/applicationRoutes.js';
+import careerRoutes from './routes/careerRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 import jobScanRoutes from './routes/jobScanRoutes.js';
 import offerLetterRoutes from './routes/offerLetterRoutes.js';
@@ -25,6 +26,7 @@ app.use(pinoHttp({ logger }));
 
 app.use('/api/health', healthRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/career', careerRoutes);
 app.use('/api/jobs', jobScanRoutes);
 app.use('/api/offer-letters', offerLetterRoutes);
 app.use('/api/resume', resumeRoutes);
